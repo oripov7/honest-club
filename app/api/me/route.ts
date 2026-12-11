@@ -13,6 +13,12 @@ export async function GET(req: Request) {
   const { user } = a;
   const today = todayIn(user.tz);
 
+  // Davlat Vercel orqali taxminan aniqlanadi (IP saqlanmaydi). Faqat bo'sh bo'lsa yoziladi.
+  const country = (req.headers.get('x-vercel-ip-country') ?? '').toUpperCase();
+  if (/^[A-Z]{2}$/.test(country)) {
+    await db().from('users').update({ country }).eq('tg_id', user.tg_id).is('country', null);
+  }
+
   const [seasonRes, fastRes, memRes] = await Promise.all([
     db().from('seasons').select('ramadan_start, ramadan_end').eq('year', SEASON_YEAR).maybeSingle(),
     db().from('fasts').select('status').eq('user_id', user.tg_id).eq('fast_date', today).maybeSingle(),

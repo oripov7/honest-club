@@ -14,7 +14,8 @@ export type View =
   | { name: 'group'; id: string }
   | { name: 'quizCreate' }
   | { name: 'quizMine'; fresh?: boolean }
-  | { name: 'play'; code: string };
+  | { name: 'play'; code: string }
+  | { name: 'board' };
 
 export function tgApp(): any {
   return typeof window !== 'undefined' ? window.Telegram?.WebApp : undefined;

@@ -81,6 +81,16 @@ export function HomeScreen({ me, go, refresh, flash }: P) {
         )}
       </div>
 
+      <div className="card tap" style={{ marginTop: 16 }} onClick={() => go({ name: 'board' })}>
+        <div className="row between">
+          <div className="grow">
+            <h3>{t(lang, 'board')}</h3>
+            <div className="muted small">{t(lang, 'boardSub')}</div>
+          </div>
+          <span className="muted">›</span>
+        </div>
+      </div>
+
       {lang === 'uz' && (
         <>
           <hr className="rule" />

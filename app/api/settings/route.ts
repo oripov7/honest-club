@@ -2,6 +2,7 @@ import { authed, fail, json } from '@/lib/api';
 import { db } from '@/lib/db';
 import { PRIVACY_VALUES } from '@/lib/shared';
 import { LANGS } from '@/lib/quiz';
+import { REGION_CODES } from '@/lib/regions';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,6 +25,10 @@ export async function POST(req: Request) {
   if (body?.lang !== undefined) {
     if (!(LANGS as readonly string[]).includes(body.lang)) return fail('Til noto\'g\'ri');
     patch.lang = body.lang;
+  }
+  if (body?.region !== undefined) {
+    if (body.region !== null && !REGION_CODES.includes(body.region)) return fail('Viloyat noto\'g\'ri');
+    patch.region_code = body.region;
   }
   if (Object.keys(patch).length === 0) return fail('O\'zgartirish yo\'q');
 

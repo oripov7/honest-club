@@ -102,6 +102,17 @@ const S: Record<string, Record<Lang, string>> = {
   errPay: d('Qayta urinish uchun to\'lov kerak', 'Для повторной попытки нужна оплата', 'Payment is required for another attempt'),
   errBusy: d('Biroz kuting va qayta urinib ko\'ring', 'Подождите немного и повторите', 'Please wait a moment and try again'),
   errLimit: d('Testlar soni chegaraga yetdi', 'Достигнут лимит тестов', 'Quiz limit reached'),
+  board: d('Reyting', 'Рейтинг', 'Leaderboard'),
+  boardSub: d('Test qancha o\'ynalgani bo\'yicha', 'По числу сыгравших в тест', 'By how many people played the quiz'),
+  tabRegions: d('Viloyatlar', 'Регионы', 'Regions'),
+  tabCountries: d('Davlatlar', 'Страны', 'Countries'),
+  people: d('{n} o\'yinchi', '{n} игроков', '{n} players'),
+  yourRegion: d('Viloyatingiz', 'Ваш регион', 'Your region'),
+  pickRegion: d('Viloyatingizni tanlang', 'Выберите свой регион', 'Pick your region'),
+  yourCountry: d('Sizning davlatingiz', 'Ваша страна', 'Your country'),
+  boardNote: d('Davlat taxminan aniqlanadi. Faqat davlat va viloyat saqlanadi, ismingiz ko\'rinmaydi.', 'Страна определяется приблизительно. Хранятся только страна и регион, имя не показывается.', 'Country is detected approximately. Only country and region are stored, your name is never shown.'),
+  boardEmpty: d('Hozircha ma\'lumot yo\'q', 'Пока нет данных', 'No data yet'),
+  inviteMore: d('Do\'stlaringizni taklif qiling, viloyatingiz yuqoriga chiqadi', 'Пригласите друзей, и ваш регион поднимется выше', 'Invite friends to lift your region higher'),
 };
 
 export function t(lang: Lang, key: string, vars?: Record<string, string | number>): string {

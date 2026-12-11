@@ -424,3 +424,47 @@ label.field {
   text-align: center;
   gap: 8px;
 }
+
+/* Reyting */
+.select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.board-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  margin-bottom: 8px;
+}
+.board-row.mine {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+.board-rank {
+  width: 22px;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  color: var(--gold-ink);
+}
+.board-bar {
+  height: 4px;
+  margin-top: 6px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.board-bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}

@@ -17,6 +17,7 @@ import {
 
 import { api, tgApp, type View } from './client';
 import { HomeScreen, Play, QuizCreate, QuizMine } from './quiz-ui';
+import { BoardScreen } from './board-ui';
 
 function seasonLine(s: SeasonInfo): string {
   if (s.inSeason && s.dayNumber) return `Ramazonning ${s.dayNumber}-kuni`;
@@ -141,6 +142,7 @@ export default function Page() {
   return (
     <main className="wrap">
       {view.name === 'home' && <HomeScreen me={me} refresh={refresh} go={go} flash={flash} />}
+      {view.name === 'board' && <BoardScreen me={me} refresh={refresh} go={go} flash={flash} />}
       {view.name === 'ramazon' && <Ramazon me={me} refresh={refresh} go={go} flash={flash} />}
       {view.name === 'quizCreate' && <QuizCreate me={me} refresh={refresh} go={go} flash={flash} />}
       {view.name === 'quizMine' && <QuizMine me={me} refresh={refresh} go={go} flash={flash} fresh={view.fresh} />}
