@@ -18,6 +18,12 @@ import {
 import { api, tgApp, type View } from './client';
 import { HomeScreen, Play, QuizCreate, QuizMine } from './quiz-ui';
 import { BoardScreen } from './board-ui';
+import dynamic from 'next/dynamic';
+
+const Castle = dynamic(() => import('./castle3d'), {
+  ssr: false,
+  loading: () => <div style={{ height: 360 }} />,
+});
 
 function seasonLine(s: SeasonInfo): string {
   if (s.inSeason && s.dayNumber) return `Ramazonning ${s.dayNumber}-kuni`;
@@ -193,9 +199,14 @@ function Ramazon({ me, refresh, go, flash }: Common & { me: MeResponse }) {
 
   return (
     <>
-      <button className="back" onClick={() => go({ name: 'home' })}>
-        ‹ Orqaga
-      </button>
+      <div className="row between">
+        <button className="back" onClick={() => go({ name: 'home' })}>
+          ‹ Orqaga
+        </button>
+        <button className="back" onClick={() => go({ name: 'settings' })}>
+          Maxfiylik ⚙
+        </button>
+      </div>
       <div className="brand">Ramazon</div>
       <h1>Assalomu alaykum, {me.me.name}</h1>
       <p className="muted">{seasonLine(me.season)}</p>
@@ -465,6 +476,22 @@ function Group({ id, me, go, flash }: { id: string; me: MeResponse; go: (v: View
           Eng uzun seriya
         </button>
       </div>
+
+      {sorted.some((m) => !m.hidden) && (
+        <div className="castle-wrap">
+          <Castle
+            title={group.name}
+            items={sorted
+              .filter((m) => !m.hidden)
+              .map((m) => ({
+                key: String(m.id),
+                label: m.name,
+                sub: `${tab === 'days' ? m.fasted ?? 0 : m.streak ?? 0} kun`,
+                mine: m.isMe,
+              }))}
+          />
+        </div>
+      )}
 
       <div>
         {sorted.map((m, i) => (
