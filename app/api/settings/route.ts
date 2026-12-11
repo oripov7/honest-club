@@ -30,6 +30,11 @@ export async function POST(req: Request) {
     if (body.region !== null && !REGION_CODES.includes(body.region)) return fail('Viloyat noto\'g\'ri');
     patch.region_code = body.region;
   }
+  if (body?.country !== undefined) {
+    if (body.country !== null && !(typeof body.country === 'string' && /^[A-Z]{2}$/.test(body.country)))
+      return fail('Davlat noto\'g\'ri');
+    patch.country = body.country;
+  }
   if (Object.keys(patch).length === 0) return fail('O\'zgartirish yo\'q');
 
   const { error } = await db().from('users').update(patch).eq('tg_id', user.tg_id);

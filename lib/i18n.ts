@@ -113,6 +113,17 @@ const S: Record<string, Record<Lang, string>> = {
   boardNote: d('Davlat taxminan aniqlanadi. Faqat davlat va viloyat saqlanadi, ismingiz ko\'rinmaydi.', 'Страна определяется приблизительно. Хранятся только страна и регион, имя не показывается.', 'Country is detected approximately. Only country and region are stored, your name is never shown.'),
   boardEmpty: d('Hozircha ma\'lumot yo\'q', 'Пока нет данных', 'No data yet'),
   castleMine: d('Do\'stlaringiz qasri', 'Замок ваших друзей', 'Your friends\' castle'),
+  settings: d('Sozlamalar', 'Настройки', 'Settings'),
+  language: d('Til', 'Язык', 'Language'),
+  theme: d('Rejim', 'Режим', 'Theme'),
+  themeAuto: d('Avto', 'Авто', 'Auto'),
+  themeLight: d('Kun', 'День', 'Day'),
+  themeDark: d('Tun', 'Ночь', 'Night'),
+  regionLabel: d('Viloyat', 'Регион', 'Region'),
+  countryLabel: d('Davlat', 'Страна', 'Country'),
+  notSet: d('Tanlanmagan', 'Не выбрано', 'Not set'),
+  ramazonPrivacy: d('Ramazon maxfiyligi', 'Приватность Рамадана', 'Ramadan privacy'),
+  prefsNote: d('Davlat avtomatik taxmin qilinadi, noto\'g\'ri bo\'lsa o\'zingiz o\'zgartiring.', 'Страна определяется автоматически, при ошибке измените её вручную.', 'Country is guessed automatically; change it if it is wrong.'),
   inviteMore: d('Do\'stlaringizni taklif qiling, viloyatingiz yuqoriga chiqadi', 'Пригласите друзей, и ваш регион поднимется выше', 'Invite friends to lift your region higher'),
 };
 

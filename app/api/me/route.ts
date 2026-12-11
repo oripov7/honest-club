@@ -60,6 +60,9 @@ export async function GET(req: Request) {
     members: counts.get(r.fast_groups.id) ?? 1,
   }));
 
+  // Davlat va viloyat (reyting SQL'i ishga tushirilmagan bo'lsa, null bo'ladi)
+  const loc = await db().from('users').select('country, region_code').eq('tg_id', user.tg_id).maybeSingle();
+
   // Oxirgi testim va uni nechta do'st yechgani
   let quiz: MeResponse['quiz'] = null;
   const { data: lastQuiz } = await db()
@@ -81,6 +84,8 @@ export async function GET(req: Request) {
       privacy: user.privacy,
       remindersOn: user.reminders_on,
       lang: user.lang,
+      country: (loc.data?.country as string | null) ?? null,
+      region: (loc.data?.region_code as string | null) ?? null,
     },
     today,
     todayStatus: (fastRes.data?.status as MeResponse['todayStatus']) ?? null,

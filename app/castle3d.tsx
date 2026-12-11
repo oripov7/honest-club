@@ -132,7 +132,7 @@ function archShape(w: number, h: number): THREE.Shape {
 
 type Placed = { x: number; y: number; z: number; rank: number; it: CastleItem };
 
-function build(items: CastleItem[]) {
+function build(items: CastleItem[], dark: boolean) {
   const list = items.slice(0, 30);
   let tiers = 0;
   let cap = 0;
@@ -161,7 +161,7 @@ function build(items: CastleItem[]) {
   const goldMat = track(new THREE.MeshStandardMaterial({ color: 0xb08d57, roughness: 0.35, metalness: 0.7 }));
   const steelMat = track(new THREE.MeshStandardMaterial({ color: 0xc7cad1, roughness: 0.3, metalness: 0.8 }));
   const darkMat = track(new THREE.MeshStandardMaterial({ color: 0x0b172b, roughness: 0.9 }));
-  const glowMat = track(new THREE.MeshStandardMaterial({ color: 0xf2d9a3, emissive: 0xf2c46b, emissiveIntensity: 0.9 }));
+  const glowMat = track(new THREE.MeshStandardMaterial({ color: 0xf2d9a3, emissive: 0xf2c46b, emissiveIntensity: dark ? 1.8 : 0.9 }));
 
   const mesh = (geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0, shadow = true) => {
     track(geo);
@@ -176,7 +176,7 @@ function build(items: CastleItem[]) {
   const topOf = (i: number) => (tiers - i) * TIER_H;
 
   // yer
-  const ground = mesh(new THREE.CylinderGeometry(48, 50, 1, 64), track(new THREE.MeshStandardMaterial({ color: 0xcfc6ac, roughness: 1 })), 0, -0.5, 4, false);
+  const ground = mesh(new THREE.CylinderGeometry(48, 50, 1, 64), track(new THREE.MeshStandardMaterial({ color: dark ? 0x34416a : 0xcfc6ac, roughness: 1 })), 0, -0.5, 4, false);
   group.add(ground);
 
   // qavatlar
@@ -318,6 +318,14 @@ function build(items: CastleItem[]) {
 export default function Castle3D({ items, title }: { items: CastleItem[]; title?: string }) {
   const host = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const read = () => setDark(document.documentElement.dataset.theme === 'dark');
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => mo.disconnect();
+  }, []);
   const key = items.map((i) => `${i.key}:${i.sub}:${i.mine ? 1 : 0}`).join('|');
 
   useEffect(() => {
@@ -343,11 +351,21 @@ export default function Castle3D({ items, title }: { items: CastleItem[]; title?
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const built = build(items);
+    const built = build(items, dark);
     scene.add(built.group);
 
-    scene.add(new THREE.HemisphereLight(0xfff4dc, 0x8a8f9c, 1.05));
-    const sun = new THREE.DirectionalLight(0xfff0d0, 2.6);
+    scene.add(dark ? new THREE.HemisphereLight(0xc9d4ff, 0x39466e, 1.5) : new THREE.HemisphereLight(0xfff4dc, 0x8a8f9c, 1.05));
+    if (dark) {
+      const pts: number[] = [];
+      const r = rnd(5);
+      for (let i = 0; i < 110; i++) pts.push((r() - 0.5) * 220, 8 + r() * 110, -70 - r() * 80);
+      const sg = new THREE.BufferGeometry();
+      sg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+      const sm = new THREE.PointsMaterial({ color: 0xf3efe5, size: 0.9, sizeAttenuation: true });
+      scene.add(new THREE.Points(sg, sm));
+      built.disposables.push(sg, sm);
+    }
+    const sun = dark ? new THREE.DirectionalLight(0xd6deff, 2.4) : new THREE.DirectionalLight(0xfff0d0, 2.6);
     sun.position.set(-26, 46, 30);
     sun.castShadow = true;
     sun.shadow.mapSize.set(1536, 1536);
@@ -450,7 +468,7 @@ export default function Castle3D({ items, title }: { items: CastleItem[]; title?
       if (dom.parentNode === el) el.removeChild(dom);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, dark]);
 
   if (failed) return <Castle items={items} title={title} />;
   const tiers = Math.min(CAPS.length, Math.max(1, Math.ceil(Math.log2(items.length + 1))));
@@ -459,7 +477,7 @@ export default function Castle3D({ items, title }: { items: CastleItem[]; title?
       ref={host}
       role="img"
       aria-label={title ?? 'Castle'}
-      style={{ width: '100%', height: 300 + tiers * 46, background: 'linear-gradient(#e6dfcc, #f3efe5)' }}
+      style={{ width: '100%', height: 300 + tiers * 46, background: dark ? 'linear-gradient(#0b172b, #1a2a52)' : 'linear-gradient(#e6dfcc, #f3efe5)' }}
     />
   );
 }

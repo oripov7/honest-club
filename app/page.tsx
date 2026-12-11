@@ -15,9 +15,10 @@ import {
   type SeasonInfo,
 } from '@/lib/shared';
 
-import { api, tgApp, type View } from './client';
+import { api, applyTheme, getThemeMode, tgApp, type View } from './client';
 import { HomeScreen, Play, QuizCreate, QuizMine } from './quiz-ui';
 import { BoardScreen } from './board-ui';
+import { PrefsScreen } from './settings-ui';
 import dynamic from 'next/dynamic';
 
 const Castle = dynamic(() => import('./castle3d'), {
@@ -70,8 +71,7 @@ export default function Page() {
     try {
       app.ready();
       app.expand();
-      app.setHeaderColor?.('#F3EFE5');
-      app.setBackgroundColor?.('#F3EFE5');
+      applyTheme(getThemeMode());
     } catch {
       // eski Telegram versiyalarida bu funksiyalar bo'lmasligi mumkin
     }
@@ -148,6 +148,7 @@ export default function Page() {
   return (
     <main className="wrap">
       {view.name === 'home' && <HomeScreen me={me} refresh={refresh} go={go} flash={flash} />}
+      {view.name === 'prefs' && <PrefsScreen me={me} refresh={refresh} go={go} flash={flash} />}
       {view.name === 'board' && <BoardScreen me={me} refresh={refresh} go={go} flash={flash} />}
       {view.name === 'ramazon' && <Ramazon me={me} refresh={refresh} go={go} flash={flash} />}
       {view.name === 'quizCreate' && <QuizCreate me={me} refresh={refresh} go={go} flash={flash} />}

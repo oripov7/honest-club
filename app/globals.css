@@ -10,6 +10,18 @@
   --radius: 10px;
 }
 
+:root[data-theme='dark'] {
+  --bg: #0b172b;
+  --card: #12213d;
+  --ink: #f3efe5;
+  --muted: #a9b2c4;
+  --gold: #c9a46a;
+  --gold-ink: #dcbf86;
+  --gold-soft: rgba(201, 164, 106, 0.16);
+  --line: rgba(243, 239, 229, 0.18);
+  color-scheme: dark;
+}
+
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
@@ -473,4 +485,20 @@ label.field {
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
+}
+
+.gear {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+.field-title {
+  margin: 22px 0 8px;
+  font-size: 15px;
+}
+.wrapchips {
+  flex-wrap: wrap;
 }

@@ -58,13 +58,9 @@ export function HomeScreen({ me, go, refresh, flash }: P) {
     <>
       <div className="row between">
         <div className="brand">Honest Club</div>
-        <div className="langs">
-          {LANGS.map((l) => (
-            <button key={l} className={'lang' + (lang === l ? ' on' : '')} onClick={() => setLang(l)}>
-              {l.toUpperCase()}
-            </button>
-          ))}
-        </div>
+        <button className="gear" aria-label={t(lang, 'settings')} onClick={() => go({ name: 'prefs' })}>
+          ⚙ {t(lang, 'settings')}
+        </button>
       </div>
 
       <h1 style={{ marginTop: 22 }}>{t(lang, 'heroTitle')}</h1>
