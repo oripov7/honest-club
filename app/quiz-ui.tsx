@@ -4,7 +4,12 @@ import { useEffect, useState } from 'react';
 import { api, tgApp, type View } from './client';
 import { LANGS, QUESTIONS, TOTAL, tierOf, type Lang } from '@/lib/quiz';
 import { t } from '@/lib/i18n';
-import { Castle } from './castle';
+import dynamic from 'next/dynamic';
+
+const Castle = dynamic(() => import('./castle3d'), {
+  ssr: false,
+  loading: () => <div style={{ height: 360 }} />,
+});
 import {
   buildAppLink,
   type AttemptResult,

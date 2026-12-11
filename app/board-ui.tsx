@@ -5,7 +5,12 @@ import { api, type View } from './client';
 import { t } from '@/lib/i18n';
 import { REGIONS } from '@/lib/regions';
 import type { MeResponse } from '@/lib/shared';
-import { Castle } from './castle';
+import dynamic from 'next/dynamic';
+
+const Castle = dynamic(() => import('./castle3d'), {
+  ssr: false,
+  loading: () => <div style={{ height: 360 }} />,
+});
 
 type Item = { code: string; n: number };
 type Board = { countries: Item[]; regions: Item[]; myCountry: string | null; myRegion: string | null };
