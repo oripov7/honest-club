@@ -19,11 +19,11 @@ export async function GET(req: Request) {
   const webhook = await tg('setWebhook', {
     url: `${base}/api/bot`,
     secret_token: secret,
-    allowed_updates: ['message', 'my_chat_member'],
+    allowed_updates: ['message', 'my_chat_member', 'pre_checkout_query'],
     drop_pending_updates: true,
   });
   const menu = await tg('setChatMenuButton', {
-    menu_button: { type: 'web_app', text: 'Ochish', web_app: { url: base } },
+    menu_button: { type: 'web_app', text: 'Be honest', web_app: { url: base } },
   });
   const commands = await tg('setMyCommands', {
     commands: [

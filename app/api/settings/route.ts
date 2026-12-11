@@ -1,6 +1,7 @@
 import { authed, fail, json } from '@/lib/api';
 import { db } from '@/lib/db';
 import { PRIVACY_VALUES } from '@/lib/shared';
+import { LANGS } from '@/lib/quiz';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +20,10 @@ export async function POST(req: Request) {
   if (body?.remindersOn !== undefined) {
     if (typeof body.remindersOn !== 'boolean') return fail('Eslatma qiymati noto\'g\'ri');
     patch.reminders_on = body.remindersOn;
+  }
+  if (body?.lang !== undefined) {
+    if (!(LANGS as readonly string[]).includes(body.lang)) return fail('Til noto\'g\'ri');
+    patch.lang = body.lang;
   }
   if (Object.keys(patch).length === 0) return fail('O\'zgartirish yo\'q');
 

@@ -1,6 +1,6 @@
 import { authed, displayName, json, fail } from '@/lib/api';
 import { db } from '@/lib/db';
-import { SEASON_YEAR, TEST_MODE } from '@/lib/config';
+import { MINIAPP_SHORT_NAME, RETRY_SUM_LABEL, SEASON_YEAR, STARS_PRICE, TEST_MODE } from '@/lib/config';
 import { botUsername } from '@/lib/telegram';
 import { diffDays, todayIn } from '@/lib/dates';
 import type { GroupSummary, MeResponse, SeasonInfo } from '@/lib/shared';
@@ -54,13 +54,36 @@ export async function GET(req: Request) {
     members: counts.get(r.fast_groups.id) ?? 1,
   }));
 
+  // Oxirgi testim va uni nechta do'st yechgani
+  let quiz: MeResponse['quiz'] = null;
+  const { data: lastQuiz } = await db()
+    .from('quizzes')
+    .select('id, code')
+    .eq('owner_id', user.tg_id)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (lastQuiz) {
+    const { data: who } = await db().from('quiz_attempts').select('guesser_id').eq('quiz_id', lastQuiz.id).limit(5000);
+    quiz = { code: lastQuiz.code, attempts: new Set((who ?? []).map((w: { guesser_id: number }) => w.guesser_id)).size };
+  }
+
   const body: MeResponse = {
-    me: { id: user.tg_id, name: displayName(user), privacy: user.privacy, remindersOn: user.reminders_on },
+    me: {
+      id: user.tg_id,
+      name: displayName(user),
+      privacy: user.privacy,
+      remindersOn: user.reminders_on,
+      lang: user.lang,
+    },
     today,
     todayStatus: (fastRes.data?.status as MeResponse['todayStatus']) ?? null,
     season,
     testMode: TEST_MODE,
     botUsername: await botUsername(),
+    appShortName: MINIAPP_SHORT_NAME,
+    price: { stars: STARS_PRICE, sum: RETRY_SUM_LABEL },
+    quiz,
     groups,
   };
   return json(body);

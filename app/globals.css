@@ -1,13 +1,12 @@
 :root {
-  --navy: #0b172b;
-  --navy-2: #112240;
-  --navy-3: #1a3052;
-  --ivory: #f3efe5;
-  --muted: #a3adc0;
-  --gold: #c6a675;
-  --gold-soft: rgba(198, 166, 117, 0.14);
-  --line: rgba(243, 239, 229, 0.12);
-  --danger: #e0907e;
+  --bg: #f3efe5;
+  --card: #faf7ef;
+  --ink: #0b172b;
+  --muted: #5d6678;
+  --gold: #b08d57;
+  --gold-ink: #8a6a35;
+  --gold-soft: rgba(176, 141, 87, 0.14);
+  --line: rgba(11, 23, 43, 0.14);
   --radius: 10px;
 }
 
@@ -20,8 +19,8 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: var(--navy);
-  color: var(--ivory);
+  background: var(--bg);
+  color: var(--ink);
   font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 15px;
   line-height: 1.5;
@@ -34,7 +33,6 @@ body {
   padding: 22px 18px 56px;
 }
 
-.serif,
 h1,
 h2,
 h3 {
@@ -46,7 +44,7 @@ h3 {
 h1 {
   font-size: 30px;
   line-height: 1.15;
-  margin: 6px 0 4px;
+  margin: 6px 0 8px;
 }
 h2 {
   font-size: 21px;
@@ -65,7 +63,7 @@ p {
   font-size: 11px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 .muted {
@@ -83,15 +81,15 @@ p {
 }
 
 .card {
-  background: var(--navy-2);
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 18px;
   margin-bottom: 14px;
 }
 .card.gold {
-  border-color: rgba(198, 166, 117, 0.45);
-  background: linear-gradient(180deg, rgba(198, 166, 117, 0.1), rgba(198, 166, 117, 0.03));
+  border-color: rgba(176, 141, 87, 0.6);
+  background: linear-gradient(180deg, rgba(176, 141, 87, 0.12), rgba(176, 141, 87, 0.04));
 }
 .card.tap {
   cursor: pointer;
@@ -124,9 +122,9 @@ button {
 .btn {
   display: block;
   width: 100%;
-  border: 1px solid var(--gold);
-  background: var(--gold);
-  color: var(--navy);
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
   font-weight: 600;
   padding: 14px 16px;
   border-radius: var(--radius);
@@ -137,18 +135,24 @@ button {
   transform: scale(0.99);
 }
 .btn[disabled] {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: default;
 }
 .btn.ghost {
   background: transparent;
-  color: var(--gold);
+  color: var(--ink);
+  border-color: var(--ink);
 }
 .btn.quiet {
   background: transparent;
   border-color: var(--line);
-  color: var(--ivory);
+  color: var(--ink);
   font-weight: 500;
+}
+.btn.gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
 }
 .btns {
   display: grid;
@@ -162,7 +166,7 @@ button {
   background: none;
   border: 0;
   padding: 0;
-  color: var(--gold);
+  color: var(--gold-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
   font-size: 13px;
@@ -180,7 +184,7 @@ button {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 56px;
   line-height: 1;
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 .chips {
@@ -194,12 +198,31 @@ button {
   border-radius: 999px;
   padding: 8px 14px;
   font-size: 14px;
-  color: var(--ivory);
+  color: var(--ink);
 }
 .chip.on {
   border-color: var(--gold);
   background: var(--gold-soft);
-  color: var(--gold);
+  color: var(--gold-ink);
+}
+
+.langs {
+  display: flex;
+  gap: 4px;
+}
+.lang {
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.lang.on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .tabs {
@@ -217,7 +240,7 @@ button {
   font-size: 14px;
 }
 .tab.on {
-  color: var(--gold);
+  color: var(--gold-ink);
   border-bottom-color: var(--gold);
 }
 
@@ -234,7 +257,7 @@ button {
 .rank {
   width: 22px;
   text-align: center;
-  color: var(--gold);
+  color: var(--gold-ink);
   font-family: 'Playfair Display', Georgia, serif;
 }
 .dot {
@@ -250,15 +273,15 @@ button {
 .value {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 19px;
-  color: var(--ivory);
+  color: var(--ink);
 }
 
 input[type='text'] {
   width: 100%;
-  background: var(--navy);
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  color: var(--ivory);
+  color: var(--ink);
   font: inherit;
   padding: 13px 14px;
   outline: none;
@@ -287,8 +310,8 @@ label.field {
 }
 
 .banner {
-  border: 1px dashed rgba(198, 166, 117, 0.5);
-  color: var(--gold);
+  border: 1px dashed rgba(176, 141, 87, 0.7);
+  color: var(--gold-ink);
   border-radius: var(--radius);
   padding: 9px 12px;
   font-size: 13px;
@@ -299,11 +322,15 @@ label.field {
   display: block;
   width: 100%;
   text-align: left;
-  background: transparent;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 14px;
   margin-bottom: 10px;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.option:active {
+  border-color: var(--gold);
 }
 .option.on {
   border-color: var(--gold);
@@ -313,12 +340,43 @@ label.field {
   font-weight: 600;
 }
 
+.progress {
+  height: 3px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 4px 0 12px;
+}
+.progress > div {
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.25s ease;
+}
+
+.cert-wrap {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 9 / 16;
+  margin: 8px auto 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(11, 23, 43, 0.14);
+}
+.cert-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .switch {
   width: 46px;
   height: 26px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: var(--navy);
+  background: var(--card);
   position: relative;
   flex: none;
   padding: 0;
@@ -348,13 +406,13 @@ label.field {
   left: 50%;
   bottom: 24px;
   transform: translateX(-50%);
-  background: var(--ivory);
-  color: var(--navy);
+  background: var(--ink);
+  color: var(--bg);
   padding: 11px 16px;
   border-radius: var(--radius);
   font-size: 14px;
   max-width: 88%;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 24px rgba(11, 23, 43, 0.3);
   z-index: 20;
 }
 

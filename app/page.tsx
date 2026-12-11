@@ -15,33 +15,8 @@ import {
   type SeasonInfo,
 } from '@/lib/shared';
 
-declare global {
-  interface Window {
-    Telegram?: { WebApp?: any };
-  }
-}
-
-type View =
-  | { name: 'home' }
-  | { name: 'create' }
-  | { name: 'settings' }
-  | { name: 'group'; id: string };
-
-function tgApp(): any {
-  return typeof window !== 'undefined' ? window.Telegram?.WebApp : undefined;
-}
-
-async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const initData: string = tgApp()?.initData ?? '';
-  const res = await fetch(path, {
-    ...init,
-    cache: 'no-store',
-    headers: { 'content-type': 'application/json', 'x-tg-init-data': initData },
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error((data as { error?: string }).error || 'Xatolik yuz berdi');
-  return data as T;
-}
+import { api, tgApp, type View } from './client';
+import { HomeScreen, Play, QuizCreate, QuizMine } from './quiz-ui';
 
 function seasonLine(s: SeasonInfo): string {
   if (s.inSeason && s.dayNumber) return `Ramazonning ${s.dayNumber}-kuni`;
@@ -88,8 +63,8 @@ export default function Page() {
     try {
       app.ready();
       app.expand();
-      app.setHeaderColor?.('#0B172B');
-      app.setBackgroundColor?.('#0B172B');
+      app.setHeaderColor?.('#F3EFE5');
+      app.setBackgroundColor?.('#F3EFE5');
     } catch {
       // eski Telegram versiyalarida bu funksiyalar bo'lmasligi mumkin
     }
@@ -98,7 +73,13 @@ export default function Page() {
         await refresh();
         const params = new URLSearchParams(window.location.search);
         const startParam: string = app.initDataUnsafe?.start_param ?? '';
-        const code = params.get('join') || startParam.replace(/^join_/, '');
+        const quizCode = params.get('quiz') || (startParam.startsWith('quiz_') ? startParam.slice(5) : '');
+        if (quizCode) {
+          window.history.replaceState({}, '', '/');
+          go({ name: 'play', code: quizCode.toLowerCase() });
+          return;
+        }
+        const code = params.get('join') || (startParam.startsWith('join_') ? startParam.slice(5) : '');
         if (code) {
           try {
             const r = await api<{ id: string; already: boolean }>('/api/groups/join', {
@@ -159,7 +140,11 @@ export default function Page() {
 
   return (
     <main className="wrap">
-      {view.name === 'home' && <Home me={me} refresh={refresh} go={go} flash={flash} />}
+      {view.name === 'home' && <HomeScreen me={me} refresh={refresh} go={go} flash={flash} />}
+      {view.name === 'ramazon' && <Ramazon me={me} refresh={refresh} go={go} flash={flash} />}
+      {view.name === 'quizCreate' && <QuizCreate me={me} refresh={refresh} go={go} flash={flash} />}
+      {view.name === 'quizMine' && <QuizMine me={me} refresh={refresh} go={go} flash={flash} fresh={view.fresh} />}
+      {view.name === 'play' && <Play me={me} refresh={refresh} go={go} flash={flash} code={view.code} />}
       {view.name === 'create' && <Create go={go} refresh={refresh} flash={flash} />}
       {view.name === 'settings' && <Settings me={me} go={go} refresh={refresh} flash={flash} />}
       {view.name === 'group' && <Group id={view.id} me={me} go={go} flash={flash} />}
@@ -176,7 +161,7 @@ type Common = {
   flash: (t: string) => void;
 };
 
-function Home({ me, refresh, go, flash }: Common & { me: MeResponse }) {
+function Ramazon({ me, refresh, go, flash }: Common & { me: MeResponse }) {
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
   const [note, setNote] = useState<{ text: string; source: string } | null>(null);
@@ -206,7 +191,10 @@ function Home({ me, refresh, go, flash }: Common & { me: MeResponse }) {
 
   return (
     <>
-      <div className="brand">Honest Club</div>
+      <button className="back" onClick={() => go({ name: 'home' })}>
+        ‹ Orqaga
+      </button>
+      <div className="brand">Ramazon</div>
       <h1>Assalomu alaykum, {me.me.name}</h1>
       <p className="muted">{seasonLine(me.season)}</p>
 
@@ -315,7 +303,7 @@ function Create({ go, refresh, flash }: Common) {
 
   return (
     <>
-      <button className="back" onClick={() => go({ name: 'home' })}>
+      <button className="back" onClick={() => go({ name: 'ramazon' })}>
         ‹ Orqaga
       </button>
       <div className="brand">Yangi guruh</div>
@@ -410,7 +398,7 @@ function Group({ id, me, go, flash }: { id: string; me: MeResponse; go: (v: View
   }
 
   const back = (
-    <button className="back" onClick={() => go({ name: 'home' })}>
+    <button className="back" onClick={() => go({ name: 'ramazon' })}>
       ‹ Orqaga
     </button>
   );
@@ -529,7 +517,7 @@ function Settings({ me, go, refresh, flash }: Common & { me: MeResponse }) {
 
   return (
     <>
-      <button className="back" onClick={() => go({ name: 'home' })}>
+      <button className="back" onClick={() => go({ name: 'ramazon' })}>
         ‹ Orqaga
       </button>
       <div className="brand">Sozlamalar</div>

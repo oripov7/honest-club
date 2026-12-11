@@ -1,6 +1,8 @@
 // Server va mini-app ikkalasi ishlatadigan umumiy ma'lumotlar (maxfiy narsa yo'q).
 
-export const GROUP_KINDS = ['class', 'course', 'work', 'family', 'friends', 'other'] as const;
+import type { Lang } from './quiz';
+
+export const GROUP_KINDS =['class', 'course', 'work', 'family', 'friends', 'other'] as const;
 export type GroupKind = (typeof GROUP_KINDS)[number];
 
 export const KIND_LABELS: Record<GroupKind, string> = {
@@ -64,14 +66,46 @@ export type GroupSummary = {
 };
 
 export type MeResponse = {
-  me: { id: number; name: string; privacy: Privacy; remindersOn: boolean };
+  me: { id: number; name: string; privacy: Privacy; remindersOn: boolean; lang: Lang };
   today: string;
   todayStatus: 'fasted' | 'missed' | 'excused' | null;
   season: SeasonInfo;
   testMode: boolean;
   botUsername: string | null;
+  appShortName: string | null;
+  price: { stars: number; sum: string };
+  quiz: { code: string; attempts: number } | null;
   groups: GroupSummary[];
 };
+
+/** Taklif/ulashish havolasi: BotFather'da /newapp qilingan bo'lsa bir bosishda ochiladi. */
+export function buildAppLink(bot: string | null, short: string | null, param?: string): string | null {
+  if (!bot) return null;
+  if (short) return `https://t.me/${bot}/${short}${param ? `?startapp=${param}` : ''}`;
+  return `https://t.me/${bot}${param ? `?start=${param}` : ''}`;
+}
+
+export type QuizAttemptRow = {
+  id: string;
+  name: string;
+  score: number;
+  total: number;
+  percent: number;
+  attempts: number;
+  at: string;
+};
+export type QuizMineData = { id: string; code: string; attempts: QuizAttemptRow[] };
+
+export type PlayInfo = {
+  code: string;
+  ownerName: string;
+  isOwner: boolean;
+  attempts: number;
+  canStart: boolean;
+  last: { id: string; score: number; total: number; percent: number } | null;
+};
+
+export type AttemptResult = { id: string; score: number; total: number; percent: number };
 
 export type GroupMember = {
   id: number;
