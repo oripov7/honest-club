@@ -1,9 +1,12 @@
 import type { Lang } from './quiz';
+import { EXTRA, type ExtraLang } from './langs';
 
-const d = (uz: string, ru: string, en: string): Record<Lang, string> => ({ uz, ru, en });
+type Base = { uz: string; ru: string; en: string };
+
+const d = (uz: string, ru: string, en: string): Base => ({ uz, ru, en });
 
 // Matnlarda {name}, {n} kabi o'rinlar bor: ular t() ichida almashtiriladi.
-const S: Record<string, Record<Lang, string>> = {
+const S: Record<string, Base> = {
   // umumiy
   back: d('‹ Orqaga', '‹ Назад', '‹ Back'),
   prev: d('‹ Oldingisi', '‹ Назад', '‹ Previous'),
@@ -124,12 +127,20 @@ const S: Record<string, Record<Lang, string>> = {
   notSet: d('Tanlanmagan', 'Не выбрано', 'Not set'),
   ramazonPrivacy: d('Ramazon maxfiyligi', 'Приватность Рамадана', 'Ramadan privacy'),
   prefsNote: d('Davlat avtomatik taxmin qilinadi, noto\'g\'ri bo\'lsa o\'zingiz o\'zgartiring.', 'Страна определяется автоматически, при ошибке измените её вручную.', 'Country is guessed automatically; change it if it is wrong.'),
-  inviteMore: d('Do\'stlaringizni taklif qiling, viloyatingiz yuqoriga chiqadi', 'Пригласите друзей, и ваш регион поднимется выше', 'Invite friends to lift your region higher'),
+  comingSoon: d('Tez orada', 'Скоро', 'Coming soon'),
+  ramazonSub: d('Ro\'za tracker va guruhlar', 'Трекер поста и группы', 'Fasting tracker and groups'),
+  ramazonSoon: d('Ramazonga {n} kun qoldi', 'До Рамадана {n} дн.', '{n} days until Ramadan'),
+  ramazonLocked: d('Ramazon boshlanganda avtomatik ochiladi', 'Откроется автоматически, когда начнётся Рамадан', 'Opens automatically when Ramadan starts'),
 };
 
 export function t(lang: Lang, key: string, vars?: Record<string, string | number>): string {
   const entry = S[key];
-  let s = entry ? entry[lang] ?? entry.uz : key;
+  let s: string;
+  if (!entry) s = key;
+  else if (lang === 'uz' || lang === 'ru' || lang === 'en') s = entry[lang];
+  else s = EXTRA[lang as ExtraLang]?.ui[key] ?? entry.en;
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(String(v));
   return s;
 }
+
+export const I18N_KEYS = Object.keys(S);

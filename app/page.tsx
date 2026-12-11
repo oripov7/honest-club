@@ -16,6 +16,7 @@ import {
 } from '@/lib/shared';
 
 import { api, applyTheme, getThemeMode, tgApp, type View } from './client';
+import { isRtl } from '@/lib/quiz';
 import { HomeScreen, Play, QuizCreate, QuizMine } from './quiz-ui';
 import { BoardScreen } from './board-ui';
 import { PrefsScreen } from './settings-ui';
@@ -200,14 +201,9 @@ function Ramazon({ me, refresh, go, flash }: Common & { me: MeResponse }) {
 
   return (
     <>
-      <div className="row between">
-        <button className="back" onClick={() => go({ name: 'home' })}>
-          ‹ Orqaga
-        </button>
-        <button className="back" onClick={() => go({ name: 'settings' })}>
-          Maxfiylik ⚙
-        </button>
-      </div>
+      <button className="back" onClick={() => go({ name: 'home' })}>
+        ‹ Orqaga
+      </button>
       <div className="brand">Ramazon</div>
       <h1>Assalomu alaykum, {me.me.name}</h1>
       <p className="muted">{seasonLine(me.season)}</p>

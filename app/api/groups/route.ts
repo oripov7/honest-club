@@ -1,4 +1,5 @@
-import { authed, fail, json } from '@/lib/api';
+import { authed, fail, failT, json } from '@/lib/api';
+import { ramazonOpen } from '@/lib/ramazon';
 import { db } from '@/lib/db';
 import { MAX_GROUPS_PER_USER, SEASON_YEAR } from '@/lib/config';
 import { GROUP_KINDS } from '@/lib/shared';
@@ -10,6 +11,7 @@ export async function POST(req: Request) {
   const a = await authed(req);
   if (a instanceof Response) return a;
   const { user } = a;
+  if (!(await ramazonOpen(user))) return failT(user, 'ramazonLocked', 403);
 
   const body = await req.json().catch(() => null);
   const name = typeof body?.name === 'string' ? body.name.trim().replace(/\s+/g, ' ') : '';

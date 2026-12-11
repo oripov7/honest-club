@@ -1,7 +1,7 @@
 import type { Lang } from './quiz';
 
 // O'zbekiston viloyatlari (14 ta). Kod bazada saqlanadi, nomi tilga qarab ko'rsatiladi.
-export const REGIONS: { code: string; name: Record<Lang, string> }[] = [
+export const REGIONS: { code: string; name: Pick<Record<Lang, string>, 'uz' | 'ru' | 'en'> }[] = [
   { code: 'tashkent_city', name: { uz: 'Toshkent shahri', ru: 'город Ташкент', en: 'Tashkent city' } },
   { code: 'tashkent', name: { uz: 'Toshkent viloyati', ru: 'Ташкентская область', en: 'Tashkent region' } },
   { code: 'andijan', name: { uz: 'Andijon', ru: 'Андижан', en: 'Andijan' } },
@@ -19,3 +19,9 @@ export const REGIONS: { code: string; name: Record<Lang, string> }[] = [
 ];
 
 export const REGION_CODES: string[] = REGIONS.map((r) => r.code);
+
+export function regionName(r: { name: { uz: string; ru: string; en: string } }, lang: Lang): string {
+  if (lang === 'uz') return r.name.uz;
+  if (lang === 'ru' || lang === 'kk') return r.name.ru;
+  return r.name.en;
+}

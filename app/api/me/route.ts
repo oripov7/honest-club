@@ -1,3 +1,4 @@
+import { isOwner } from '@/lib/ramazon';
 import { authed, displayName, json, fail } from '@/lib/api';
 import { db } from '@/lib/db';
 import { MINIAPP_SHORT_NAME, RETRY_SUM_LABEL, SEASON_YEAR, STARS_PRICE, TEST_MODE } from '@/lib/config';
@@ -84,6 +85,8 @@ export async function GET(req: Request) {
       privacy: user.privacy,
       remindersOn: user.reminders_on,
       lang: user.lang,
+      isOwner: isOwner(user.tg_id),
+      ramazonOpen: isOwner(user.tg_id) || season.inSeason,
       country: (loc.data?.country as string | null) ?? null,
       region: (loc.data?.region_code as string | null) ?? null,
     },

@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { api, applyTheme, getThemeMode, setThemeMode, type ThemeMode, type View } from './client';
 import { LANGS, LANG_LABELS, type Lang } from '@/lib/quiz';
 import { t } from '@/lib/i18n';
-import { REGIONS } from '@/lib/regions';
+import { REGIONS, regionName } from '@/lib/regions';
 import { COUNTRY_CODES } from '@/lib/countries';
 import type { MeResponse } from '@/lib/shared';
 
@@ -90,7 +90,7 @@ export function PrefsScreen({ me, go, refresh, flash }: P) {
         <option value="">{t(lang, 'notSet')}</option>
         {REGIONS.map((r) => (
           <option key={r.code} value={r.code}>
-            {r.name[lang] ?? r.name.en}
+            {regionName(r, lang)}
           </option>
         ))}
       </select>

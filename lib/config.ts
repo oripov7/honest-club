@@ -22,3 +22,9 @@ export const MAX_QUIZZES_PER_USER = 30;
 
 /** t.me/<bot>/<short> yoki t.me/<bot>?start=... ko'rinishidagi havolalar uchun (BotFather /newapp dan keyin) */
 export const MINIAPP_SHORT_NAME = (process.env.MINIAPP_SHORT_NAME ?? '').replace(/^\/+|\/+$/g, '') || null;
+
+/** Ilova egasi(lari) Telegram ID si: Ramazon bo'limiga muddatidan oldin kira oladi. Vercel'da OWNER_TG_IDS (vergul bilan). */
+export const OWNER_IDS: number[] = (process.env.OWNER_TG_IDS ?? '')
+  .split(',')
+  .map((x) => Number(x.trim()))
+  .filter((n) => Number.isFinite(n) && n > 0);

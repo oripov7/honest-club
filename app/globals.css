@@ -502,3 +502,17 @@ label.field {
 .wrapchips {
   flex-wrap: wrap;
 }
+.card.locked {
+  opacity: 0.72;
+}
+.soon {
+  margin-inline-start: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gold-ink);
+  vertical-align: middle;
+}

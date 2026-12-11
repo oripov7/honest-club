@@ -1,8 +1,23 @@
 // Test o'yini: savollar va hisoblash. Server ham, mini-app ham ishlatadi.
 
-export type Lang = 'uz' | 'ru' | 'en';
-export const LANGS: Lang[] = ['uz', 'ru', 'en'];
-export const LANG_LABELS: Record<Lang, string> = { uz: 'O\'zbekcha', ru: 'Русский', en: 'English' };
+import { EXTRA, EXTRA_LANGS, type ExtraLang } from './langs';
+
+export type Lang = 'uz' | 'ru' | 'en' | ExtraLang;
+export const LANGS: Lang[] = ['uz', 'ru', 'en', 'tr', 'ar', 'id', 'es', 'pt', 'kk', 'fa'];
+export const LANG_LABELS: Record<Lang, string> = {
+  uz: 'O\'zbekcha',
+  ru: 'Русский',
+  en: 'English',
+  tr: 'Türkçe',
+  ar: 'العربية',
+  id: 'Bahasa Indonesia',
+  es: 'Español',
+  pt: 'Português',
+  kk: 'Қазақша',
+  fa: 'فارسی',
+};
+export const RTL_LANGS: Lang[] = ['ar', 'fa'];
+export const isRtl = (l: Lang): boolean => RTL_LANGS.includes(l);
 
 /** Telegram til kodidan bizning tilni aniqlaydi. Til noma'lum bo'lsa o'zbekcha. */
 export function normLang(code?: string | null): Lang {
@@ -10,12 +25,14 @@ export function normLang(code?: string | null): Lang {
   const c = code.toLowerCase().slice(0, 2);
   if (c === 'uz') return 'uz';
   if (c === 'ru') return 'ru';
+  if (c === 'in') return 'id';
+  if ((EXTRA_LANGS as readonly string[]).includes(c)) return c as Lang;
   return 'en';
 }
 
 type L = Record<Lang, string>;
-const o = (uz: string, ru: string, en: string): L => ({ uz, ru, en });
-const same = (s: string): L => ({ uz: s, ru: s, en: s });
+const o = (uz: string, ru: string, en: string): L => ({ uz, ru, en }) as L;
+const same = (s: string): L => ({ uz: s, ru: s, en: s }) as L;
 
 export type Question = { id: string; q: L; options: L[] };
 
@@ -73,6 +90,17 @@ export const QUESTIONS: Question[] = [
     options: [o('Dengiz bo\'yi', 'К морю', 'Seaside'), o('Tog\'ga', 'В горы', 'Mountains'), o('Katta shaharga', 'В большой город', 'Big city'), o('Tabiatga', 'На природу', 'Countryside')],
   },
 ];
+
+// Qo'shimcha tillardagi tarjimalarni savollarga biriktirish (bo'sh qator = inglizcha o'zgarishsiz)
+for (const lg of EXTRA_LANGS) {
+  QUESTIONS.forEach((qq, i) => {
+    const row = EXTRA[lg].q[i];
+    qq.q[lg] = row?.[0] || qq.q.en;
+    qq.options.forEach((op, j) => {
+      op[lg] = row?.[j + 1] || op.en;
+    });
+  });
+}
 
 export const TOTAL = QUESTIONS.length;
 

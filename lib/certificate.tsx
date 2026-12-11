@@ -17,11 +17,16 @@ function loadFonts(): FontDef[] {
     // Har bir yozuv to'plami (lotin, lotin-kengaytma, kirill) alohida nom bilan beriladi,
     // chunki Satori bir xil nomli shriftlarni aralashtirib ishlata olmaydi.
     const sets: [string, string][] = [['', 'latin'], ['Ext', 'latin-ext'], ['Cyr', 'cyrillic']];
+    // Qozoq harflari (ә ғ қ ң ө ұ ү һ і) va arab yozuvi (arab, fors) uchun qo'shimcha shriftlar
+    const extra: [string, string][] = [['NotoSerifCyrExt', 'noto-serif-cyrillic-ext'], ['NaskhAr', 'markazi-text-arabic']];
     fontCache = [];
     for (const [n, s] of sets) {
       for (const w of [500, 600] as const) {
         fontCache.push({ name: 'Playfair' + n, data: read(`playfair-display-${s}-${w}-normal.woff`), weight: w, style: 'normal' });
       }
+    }
+    for (const [name, file] of extra) {
+      for (const w of [500, 600] as const) fontCache.push({ name, data: read(`${file}-${w}-normal.woff`), weight: w, style: 'normal' });
     }
     // Foiz raqamlari uchun: tekis (lining) raqamli klassik shrift
     fontCache.push({ name: 'Cinzel', data: read('cinzel-latin-700-normal.woff'), weight: 700, style: 'normal' });
@@ -38,7 +43,7 @@ function loadBackground(): string {
 export function cleanName(raw: string, fallback: string): string {
   const s = (raw ?? '')
     .replace(/[ʻʼ‘´`']/g, '’')
-    .replace(/[^\p{Script=Latin}\p{Script=Cyrillic}\p{M}\p{N}\s’.\-]/gu, '')
+    .replace(/[^\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Arabic}\p{M}\p{N}\s’.\-]/gu, '')
     .replace(/\s+/g, ' ')
     .trim();
   const clipped = s.length > 22 ? s.slice(0, 21).trimEnd() + '.' : s;
@@ -48,7 +53,7 @@ export function cleanName(raw: string, fallback: string): string {
 const fit = (text: string, max: number, min: number, width: number, k = 0.56) =>
   Math.max(min, Math.min(max, Math.floor(width / (Math.max(text.length, 1) * k))));
 
-const FF = 'Playfair, PlayfairExt, PlayfairCyr';
+const FF = 'Playfair, PlayfairExt, PlayfairCyr, NotoSerifCyrExt, NaskhAr';
 const INK = '#0B172B';
 const GOLD = '#B08D57';
 const GOLD_INK = '#7F6130';
@@ -68,13 +73,17 @@ export type CertInput = {
 /** 1080x1920 (Story o'lchami) JPEG sertifikat */
 export async function renderCertificate(i: CertInput): Promise<Buffer> {
   const L = i.lang;
-  const g = cleanName(i.guesser, t(L, 'certFriend'));
-  const o = cleanName(i.owner, t(L, 'certFriend'));
-  const tier = t(L, `tier${tierOf(i.percent)}`);
-  const title = t(L, 'certTitle').toUpperCase();
+  const RTL = L === 'ar' || L === 'fa';
+  const SC = RTL ? 1.3 : 1; // arab yozuvi bir xil o'lchamda kichikroq ko'rinadi
+  const T = (k: string) => t(L, k).replace(/[\u200C\u064B]/g, ''); // shrift bu belgilarni chizolmaydi
+  const LS = (n: number) => (RTL ? 0 : n); // harflar orasi arabchada bo'lmasligi kerak (harflar ulanadi)
+  const g = cleanName(i.guesser, T('certFriend'));
+  const o = cleanName(i.owner, T('certFriend'));
+  const tier = T(`tier${tierOf(i.percent)}`);
+  const title = T('certTitle').toUpperCase();
 
   const label = (text: string) => (
-    <div style={{ display: 'flex', fontFamily: FF, fontWeight: 500, fontSize: 26, letterSpacing: 9, color: MUTED, textTransform: 'uppercase' }}>
+    <div style={{ display: 'flex', fontFamily: FF, fontWeight: 500, fontSize: Math.round(26 * SC), letterSpacing: LS(9), color: MUTED, textTransform: 'uppercase' }}>
       {text}
     </div>
   );
@@ -105,7 +114,7 @@ export async function renderCertificate(i: CertInput): Promise<Buffer> {
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div style={{ display: 'flex', fontFamily: FF, fontWeight: 500, fontSize: 30, letterSpacing: 20, color: GOLD_INK }}>
+          <div style={{ display: 'flex', fontFamily: FF, fontWeight: 500, fontSize: Math.round(30 * SC), letterSpacing: LS(20), color: GOLD_INK }}>
             HONEST CLUB
           </div>
           <div
@@ -113,8 +122,8 @@ export async function renderCertificate(i: CertInput): Promise<Buffer> {
               display: 'flex',
               fontFamily: FF,
               fontWeight: 600,
-              fontSize: fit(title, 58, 38, 860, 0.78),
-              letterSpacing: 6,
+              fontSize: Math.round(fit(title, 58, 38, 860, 0.78) * SC),
+              letterSpacing: LS(6),
               color: INK,
               marginTop: 44,
               textAlign: 'center',
@@ -126,13 +135,13 @@ export async function renderCertificate(i: CertInput): Promise<Buffer> {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          {label(t(L, 'certAwarded'))}
-          <div style={{ display: 'flex', fontFamily: FF, fontWeight: 600, fontSize: fit(g, 100, 54, 860), color: INK, marginTop: 14, whiteSpace: 'nowrap' }}>
+          {label(T('certAwarded'))}
+          <div style={{ display: 'flex', fontFamily: FF, fontWeight: 600, fontSize: Math.round(fit(g, 100, 54, 860) * SC), color: INK, marginTop: 14, whiteSpace: 'nowrap' }}>
             {g}
           </div>
           {divider}
-          {label(t(L, 'certKnows'))}
-          <div style={{ display: 'flex', fontFamily: FF, fontWeight: 600, fontSize: fit(o, 100, 54, 860), color: INK, marginTop: 14, whiteSpace: 'nowrap' }}>
+          {label(T('certKnows'))}
+          <div style={{ display: 'flex', fontFamily: FF, fontWeight: 600, fontSize: Math.round(fit(o, 100, 54, 860) * SC), color: INK, marginTop: 14, whiteSpace: 'nowrap' }}>
             {o}
           </div>
         </div>
@@ -146,8 +155,8 @@ export async function renderCertificate(i: CertInput): Promise<Buffer> {
               display: 'flex',
               fontFamily: FF,
               fontWeight: 500,
-              fontSize: fit(tier, 50, 34, 860, 0.62),
-              letterSpacing: 4,
+              fontSize: Math.round(fit(tier, 50, 34, 860, 0.62) * SC),
+              letterSpacing: LS(4),
               color: GOLD_INK,
               marginTop: 14,
               whiteSpace: 'nowrap',
@@ -156,12 +165,12 @@ export async function renderCertificate(i: CertInput): Promise<Buffer> {
           >
             {tier}
           </div>
-          <div style={{ display: 'flex', fontFamily: FF, fontWeight: 500, fontSize: 28, letterSpacing: 5, color: MUTED, marginTop: 34 }}>
+          <div style={{ display: 'flex', fontFamily: FF, fontWeight: 500, fontSize: Math.round(28 * SC), letterSpacing: LS(5), color: MUTED, marginTop: 34 }}>
             {`${i.score} / ${i.total}  ·  ${i.date}`}
           </div>
         </div>
 
-        <div style={{ display: 'flex', fontFamily: FF, fontWeight: 500, fontSize: 32, letterSpacing: 5, color: GOLD_INK }}>
+        <div style={{ display: 'flex', fontFamily: FF, fontWeight: 500, fontSize: Math.round(32 * SC), letterSpacing: LS(5), color: GOLD_INK }}>
           {i.bot ? `@${i.bot}` : 'Honest Club'}
         </div>
       </div>

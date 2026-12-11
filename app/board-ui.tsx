@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api, type View } from './client';
 import { t } from '@/lib/i18n';
-import { REGIONS } from '@/lib/regions';
+import { REGIONS, regionName } from '@/lib/regions';
 import type { MeResponse } from '@/lib/shared';
 import dynamic from 'next/dynamic';
 
@@ -63,7 +63,7 @@ export function BoardScreen({ me, go, flash }: P) {
       const byCode = new Map(data.regions.map((x) => [x.code, x.n]));
       return REGIONS.map((r) => ({
         key: r.code,
-        label: r.name[lang],
+        label: regionName(r, lang),
         n: byCode.get(r.code) ?? 0,
         mine: data.myRegion === r.code,
       })).sort((a, b) => b.n - a.n || a.label.localeCompare(b.label));
@@ -106,7 +106,7 @@ export function BoardScreen({ me, go, flash }: P) {
             <option value="">—</option>
             {REGIONS.map((r) => (
               <option key={r.code} value={r.code}>
-                {r.name[lang]}
+                {regionName(r, lang)}
               </option>
             ))}
           </select>

@@ -66,7 +66,7 @@ export type GroupSummary = {
 };
 
 export type MeResponse = {
-  me: { id: number; name: string; privacy: Privacy; remindersOn: boolean; lang: Lang; country: string | null; region: string | null };
+  me: { id: number; name: string; privacy: Privacy; remindersOn: boolean; lang: Lang; isOwner: boolean; ramazonOpen: boolean; country: string | null; region: string | null };
   today: string;
   todayStatus: 'fasted' | 'missed' | 'excused' | null;
   season: SeasonInfo;

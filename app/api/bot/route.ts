@@ -68,6 +68,11 @@ export async function POST(req: Request) {
       const lang = user?.lang ?? normLang(msg.from.language_code);
       const openBtn = (url: string, label: string) => ({ inline_keyboard: [[{ text: label, web_app: { url } }]] });
 
+      if (text === '/id' || text.startsWith('/id@')) {
+        await tg('sendMessage', { chat_id: chatId, text: `Telegram ID: ${msg.from.id}` });
+        return new Response('ok');
+      }
+
       if (text.startsWith('/start')) {
         const param = text.split(/\s+/)[1] ?? '';
         await db().from('users').update({ bot_started: true }).eq('tg_id', msg.from.id);

@@ -93,20 +93,27 @@ export function HomeScreen({ me, go, refresh, flash }: P) {
         </div>
       </div>
 
-      {lang === 'uz' && (
-        <>
-          <hr className="rule" />
-          <div className="card tap" onClick={() => go({ name: 'ramazon' })}>
-            <div className="row between">
-              <div className="grow">
-                <h3>Ramazon</h3>
-                <div className="muted small">Ro&apos;za tracker va guruhlar, hayit tilaklari</div>
-              </div>
-              <span className="muted">›</span>
+      <hr className="rule" />
+      <div
+        className={'card tap' + (me.me.ramazonOpen ? '' : ' locked')}
+        onClick={() => (me.me.ramazonOpen ? go({ name: 'ramazon' }) : flash(t(lang, 'ramazonLocked')))}
+      >
+        <div className="row between">
+          <div className="grow">
+            <h3>
+              {lang === 'ar' ? 'رمضان' : lang === 'fa' ? 'رمضان' : lang === 'ru' || lang === 'kk' ? 'Рамадан' : lang === 'uz' ? 'Ramazon' : 'Ramadan'}
+              {!me.me.ramazonOpen && <span className="soon">{t(lang, 'comingSoon')}</span>}
+              {!me.me.ramazonOpen && me.me.isOwner && <span className="soon owner">owner</span>}
+            </h3>
+            <div className="muted small">
+              {me.season.daysUntil !== null && !me.me.ramazonOpen
+                ? t(lang, 'ramazonSoon', { n: me.season.daysUntil })
+                : t(lang, 'ramazonSub')}
             </div>
           </div>
-        </>
-      )}
+          <span className="muted">{me.me.ramazonOpen ? '›' : '🔒'}</span>
+        </div>
+      </div>
     </>
   );
 }

@@ -1,4 +1,5 @@
-import { authed, fail, json } from '@/lib/api';
+import { authed, fail, failT, json } from '@/lib/api';
+import { ramazonOpen } from '@/lib/ramazon';
 import { db } from '@/lib/db';
 import { SEASON_YEAR, TEST_MODE } from '@/lib/config';
 import { todayIn } from '@/lib/dates';
@@ -11,6 +12,7 @@ export async function POST(req: Request) {
   const a = await authed(req);
   if (a instanceof Response) return a;
   const { user } = a;
+  if (!(await ramazonOpen(user))) return failT(user, 'ramazonLocked', 403);
 
   const body = await req.json().catch(() => null);
   const status = typeof body?.status === 'string' ? body.status : '';
