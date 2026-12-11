@@ -5,6 +5,7 @@ import { api, type View } from './client';
 import { t } from '@/lib/i18n';
 import { REGIONS } from '@/lib/regions';
 import type { MeResponse } from '@/lib/shared';
+import { Castle } from './castle';
 
 type Item = { code: string; n: number };
 type Board = { countries: Item[]; regions: Item[]; myCountry: string | null; myRegion: string | null };
@@ -108,6 +109,17 @@ export function BoardScreen({ me, go, flash }: P) {
       )}
 
       {data && rows.every((r) => r.n === 0) && <p className="muted">{t(lang, 'boardEmpty')}</p>}
+
+      {data && rows.some((r) => r.n > 0) && (
+        <div className="castle-wrap">
+          <Castle
+            title={t(lang, 'board')}
+            items={rows
+              .filter((r) => r.n > 0)
+              .map((r) => ({ key: r.key, label: r.label, sub: String(r.n), mine: r.mine }))}
+          />
+        </div>
+      )}
 
       {data && (
         <div className="board">

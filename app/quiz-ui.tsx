@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { api, tgApp, type View } from './client';
 import { LANGS, QUESTIONS, TOTAL, tierOf, type Lang } from '@/lib/quiz';
 import { t } from '@/lib/i18n';
+import { Castle } from './castle';
 import {
   buildAppLink,
   type AttemptResult,
@@ -281,6 +282,15 @@ export function QuizMine({ me, go, flash, fresh }: P & { fresh?: boolean }) {
           {t(lang, 'copy')}
         </button>
       </div>
+
+      {data.attempts.length > 0 && (
+        <div className="castle-wrap">
+          <Castle
+            title={t(lang, 'castleMine')}
+            items={data.attempts.map((a) => ({ key: a.id, label: a.name, sub: `${a.percent}%` }))}
+          />
+        </div>
+      )}
 
       <h2>{t(lang, 'results')}</h2>
       {data.attempts.length === 0 && <p className="muted">{t(lang, 'noAttempts')}</p>}

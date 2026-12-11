@@ -468,3 +468,9 @@ label.field {
   height: 100%;
   background: var(--gold);
 }
+.castle-wrap {
+  margin: 4px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
