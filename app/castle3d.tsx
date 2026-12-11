@@ -73,6 +73,40 @@ function tileTexture(): THREE.CanvasTexture {
   return t;
 }
 
+function grassTexture(dark: boolean): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d')!;
+  const r = rnd(31);
+  g.fillStyle = dark ? '#1c3a3a' : '#7d9460';
+  g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 2600; i++) {
+    const v = Math.floor(r() * 40) - 20;
+    g.fillStyle = dark ? `rgba(${40 + v},${90 + v},${80 + v},0.55)` : `rgba(${110 + v},${140 + v},${80 + v},0.55)`;
+    g.fillRect(r() * 256, r() * 256, 2 + r() * 3, 2 + r() * 5);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(12, 12);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function glowTexture(inner: string, outer: string): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d')!;
+  const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0, inner);
+  grad.addColorStop(0.35, outer);
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 function labelTexture(name: string, sub: string, mine: boolean): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = 256;
@@ -153,7 +187,7 @@ function build(items: CastleItem[], dark: boolean) {
     t.needsUpdate = true;
     t.repeat.set(Math.max(1, w / 5), Math.max(1, h / 3.2));
     track(t);
-    return track(new THREE.MeshStandardMaterial({ map: t, roughness: 0.95, metalness: 0 }));
+    return track(new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: 2.2, roughness: 0.95, metalness: 0 }));
   };
   const roofMat = track(new THREE.MeshStandardMaterial({ map: baseTile, roughness: 0.6, metalness: 0.1 }));
   baseTile.repeat.set(4, 2);
@@ -175,9 +209,82 @@ function build(items: CastleItem[], dark: boolean) {
   const depthOf = (i: number) => 8 + i * 4.5;
   const topOf = (i: number) => (tiers - i) * TIER_H;
 
-  // yer
-  const ground = mesh(new THREE.CylinderGeometry(48, 50, 1, 64), track(new THREE.MeshStandardMaterial({ color: dark ? 0x34416a : 0xcfc6ac, roughness: 1 })), 0, -0.5, 4, false);
+  // yer, handaq, ko'prik, daraxtlar
+  const grass = track(grassTexture(dark));
+  const ground = mesh(new THREE.CylinderGeometry(48, 50, 1, 64), track(new THREE.MeshStandardMaterial({ map: grass, roughness: 1 })), 0, -0.5, 4, false);
   group.add(ground);
+  {
+    const bw = WIDTHS[Math.min(tiers, WIDTHS.length) - 1];
+    const bd = depthOf(tiers - 1);
+    const rect = (w: number, h: number, path: THREE.Path | THREE.Shape) => {
+      path.moveTo(-w / 2, -h / 2);
+      path.lineTo(w / 2, -h / 2);
+      path.lineTo(w / 2, h / 2);
+      path.lineTo(-w / 2, h / 2);
+      path.lineTo(-w / 2, -h / 2);
+    };
+    const outer = new THREE.Shape();
+    rect(bw + 9, bd + 9, outer);
+    const hole = new THREE.Path();
+    rect(bw + 2.6, bd + 2.6, hole);
+    outer.holes.push(hole);
+    const moat = mesh(
+      new THREE.ShapeGeometry(outer),
+      track(new THREE.MeshStandardMaterial({ color: dark ? 0x1d3566 : 0x4f8fb0, roughness: 0.1, metalness: 0.4 })),
+      0, 0.04, 0, false,
+    );
+    moat.rotation.x = -Math.PI / 2;
+    moat.receiveShadow = true;
+    group.add(moat);
+    // yog'och ko'prik
+    const wood = track(new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 0.9 }));
+    group.add(mesh(new THREE.BoxGeometry(5.4, 0.3, 4.2), wood, 0, 0.22, bd / 2 + 2.95));
+    for (const sx of [-1, 1]) group.add(mesh(new THREE.BoxGeometry(0.25, 0.9, 4.2), wood, sx * 2.6, 0.6, bd / 2 + 2.95));
+    // daraxtlar (kameradan uzoqroqda: yon va orqa tomonda)
+    const rr = rnd(21);
+    const trunkMat = track(new THREE.MeshStandardMaterial({ color: 0x4a3524, roughness: 1 }));
+    const leafMat = track(new THREE.MeshStandardMaterial({ color: dark ? 0x153a33 : 0x3f6b44, roughness: 0.9 }));
+    for (let k = 0; k < 20; k++) {
+      const th = rr() * Math.PI * 2;
+      const R = 30 + rr() * 14;
+      const x = Math.sin(th) * R;
+      const z = Math.cos(th) * R + 4;
+      if (z > 10 && Math.abs(x) < 26) continue;
+      const sc = 0.8 + rr() * 0.7;
+      const tree = new THREE.Group();
+      tree.add(mesh(new THREE.CylinderGeometry(0.35, 0.5, 2.2, 8), trunkMat, 0, 1.1, 0));
+      tree.add(mesh(new THREE.ConeGeometry(2.6, 4.2, 9), leafMat, 0, 4, 0));
+      tree.add(mesh(new THREE.ConeGeometry(2.0, 3.6, 9), leafMat, 0, 6, 0));
+      tree.add(mesh(new THREE.ConeGeometry(1.3, 3.0, 9), leafMat, 0, 7.8, 0));
+      tree.position.set(x, 0, z);
+      tree.scale.setScalar(sc);
+      group.add(tree);
+    }
+  }
+
+  // mash'allar (tunda yonib turadi, kunduzi o'chiq ko'rinadi)
+  const flames: { m: THREE.Mesh; glow: THREE.Sprite | null; seed: number }[] = [];
+  const flameMat = track(new THREE.MeshBasicMaterial({ color: dark ? 0xffb347 : 0xd9a05a }));
+  const glowTex = track(glowTexture('rgba(255,200,110,0.95)', 'rgba(255,140,40,0.35)'));
+  const torch = (x: number, y: number, z: number, light: boolean) => {
+    group.add(mesh(new THREE.CylinderGeometry(0.1, 0.16, 1.1, 8), darkMat, x, y, z));
+    group.add(mesh(new THREE.CylinderGeometry(0.26, 0.14, 0.3, 10), goldMat, x, y + 0.65, z, false));
+    const f = mesh(new THREE.ConeGeometry(0.2, 0.75, 10), flameMat, x, y + 1.15, z, false);
+    group.add(f);
+    let glow: THREE.Sprite | null = null;
+    if (dark) {
+      glow = new THREE.Sprite(track(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })));
+      glow.scale.set(3.6, 3.6, 1);
+      glow.position.set(x, y + 1.2, z + 0.1);
+      group.add(glow);
+      if (light) {
+        const pl = new THREE.PointLight(0xff9a40, 90, 24, 2);
+        pl.position.set(x, y + 1.3, z + 0.8);
+        group.add(pl);
+      }
+    }
+    flames.push({ m: f, glow, seed: x * 3.1 + y });
+  };
 
   // qavatlar
   for (let i = 0; i < tiers; i++) {
@@ -207,7 +314,8 @@ function build(items: CastleItem[], dark: boolean) {
           group.add(mesh(new THREE.CylinderGeometry(rr, rr * 1.06, th, 20), stoneMat(rr * 6, th), tx, y0 + th / 2, tz));
           group.add(mesh(new THREE.CylinderGeometry(rr + 0.35, rr + 0.35, 0.5, 20), trimMat, tx, y0 + th + 0.1, tz));
           group.add(mesh(new THREE.ConeGeometry(rr + 0.55, 4.6, 20), roofMat, tx, y0 + th + 2.6, tz));
-          group.add(mesh(new THREE.SphereGeometry(0.22, 10, 10), goldMat, tx, y0 + th + 5.0, tz, false));
+          group.add(mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 6), steelMat, tx, y0 + th + 6.0, tz, false));
+          group.add(mesh(new THREE.PlaneGeometry(1.1, 0.6), track(new THREE.MeshStandardMaterial({ color: 0xb08d57, side: THREE.DoubleSide })), tx + 0.55, y0 + th + 6.7, tz, false));
           if (sz > 0) {
             const wd = mesh(new THREE.ExtrudeGeometry(archShape(0.8, 1.9), { depth: 0.2, bevelEnabled: false }), darkMat, tx, y0 + th - 3.4, tz + rr - 0.1, false);
             group.add(wd);
@@ -236,6 +344,19 @@ function build(items: CastleItem[], dark: boolean) {
     group.add(gate);
     const inner = mesh(new THREE.ExtrudeGeometry(archShape(3.4, 3.7), { depth: 0.2, bevelEnabled: false }), track(new THREE.MeshStandardMaterial({ color: 0x4a3a22, roughness: 0.9 })), 0, 0, d / 2 + 0.2, false);
     group.add(inner);
+    for (const yy of [0.9, 2.1, 3.1]) group.add(mesh(new THREE.BoxGeometry(3.3, 0.14, 0.08), darkMat, 0, yy, d / 2 + 0.45, false));
+  }
+
+  // mash'allarni joylashtirish
+  {
+    const dl = depthOf(tiers - 1);
+    torch(-4.6, 3.2, dl / 2 + 0.3, true);
+    torch(4.6, 3.2, dl / 2 + 0.3, true);
+    for (let i = 1; i < tiers; i++) {
+      const w = WIDTHS[i];
+      const dd = depthOf(i);
+      for (const sx of [-1, 1]) torch(sx * (w / 2 - 3.3), topOf(i) - 2.8, dd / 2 + 0.25, false);
+    }
   }
 
   // ritsarlar
@@ -312,7 +433,7 @@ function build(items: CastleItem[], dark: boolean) {
 
   const height = tiers * TIER_H + 19;
   const width = WIDTHS[Math.min(tiers, WIDTHS.length) - 1] + 11;
-  return { group, knights, disposables, height, width, flag: group.getObjectByName('flag') };
+  return { group, knights, disposables, height, width, flag: group.getObjectByName('flag'), flames };
 }
 
 export default function Castle3D({ items, title }: { items: CastleItem[]; title?: string }) {
@@ -364,6 +485,18 @@ export default function Castle3D({ items, title }: { items: CastleItem[]; title?
       const sm = new THREE.PointsMaterial({ color: 0xf3efe5, size: 0.9, sizeAttenuation: true });
       scene.add(new THREE.Points(sg, sm));
       built.disposables.push(sg, sm);
+      const moonGeo = new THREE.SphereGeometry(5.5, 32, 24);
+      const moonMat = new THREE.MeshBasicMaterial({ color: 0xf7f2de });
+      const moon = new THREE.Mesh(moonGeo, moonMat);
+      moon.position.set(40, built.height * 0.9 + 12, -110);
+      scene.add(moon);
+      const mg = glowTexture('rgba(235,240,255,0.9)', 'rgba(150,170,255,0.25)');
+      const mgm = new THREE.SpriteMaterial({ map: mg, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
+      const halo = new THREE.Sprite(mgm);
+      halo.scale.set(48, 48, 1);
+      halo.position.copy(moon.position);
+      scene.add(halo);
+      built.disposables.push(moonGeo, moonMat, mg, mgm);
     }
     const sun = dark ? new THREE.DirectionalLight(0xd6deff, 2.4) : new THREE.DirectionalLight(0xfff0d0, 2.6);
     sun.position.set(-26, 46, 30);
@@ -451,6 +584,14 @@ export default function Castle3D({ items, title }: { items: CastleItem[]; title?
         if (pen) pen.rotation.y = Math.sin(t * 4 + i) * 0.35;
       });
       if (built.flag) built.flag.rotation.y = Math.sin(t * 3) * 0.3;
+      for (const f of built.flames) {
+        const k = 1 + 0.22 * Math.sin(t * 9 + f.seed) + 0.1 * Math.sin(t * 23 + f.seed * 2);
+        f.m.scale.set(1, k, 1);
+        if (f.glow) {
+          const gs = 3.4 + 0.5 * k;
+          f.glow.scale.set(gs, gs, 1);
+        }
+      }
       renderer.render(scene, camera);
     };
     loop();
