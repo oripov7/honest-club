@@ -20,7 +20,7 @@ export const pt = {
     certTitle: 'Certificado de Amizade', certAwarded: 'Concedido a', certKnows: 'O quanto conhece', certFriend: 'Amigo',
     invTitle: 'Outra tentativa', invDesc: 'Fazer este teste mais uma vez', invLabel: 'Tentativa',
     botWelcome: 'HL School\n\nO quanto seus amigos te conhecem? Responda 10 perguntas e envie o link.\n\nToque no botão abaixo para começar.',
-    botHelp: 'HL School: crie um teste, envie o link e veja os resultados dos amigos.', botOpen: 'Be honest',
+    botHelp: 'HL School: crie um teste, envie o link e veja os resultados dos amigos.', botOpen: 'HL School',
     botQuizInvite: 'Você foi convidado para um teste.\n\nToque no botão abaixo para começar.', botJoinInvite: 'Você foi convidado para o grupo «{name}».\n\nToque no botão abaixo para entrar.', botJoinBtn: 'Entrar no grupo',
     errAuth: 'Não foi possível confirmar o acesso. Abra o app dentro do Telegram.', errAnswers: 'Responda a todas as perguntas', errOwn: 'Você não pode fazer o seu próprio teste', errPay: 'É preciso pagar para tentar de novo', errBusy: 'Aguarde um momento e tente novamente', errLimit: 'Limite de testes atingido',
     tabFriends: "Ranking de amigos", friendsCount: "{n} amigos", friendsNote: "Ordenado por quantas pessoas responderam ao seu teste. Só aparecem os primeiros nomes.",

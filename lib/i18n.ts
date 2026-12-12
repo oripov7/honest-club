@@ -93,7 +93,7 @@ const S: Record<string, Base> = {
     'HL School\n\nHow well do your friends know you? Answer 10 questions and send the link.\n\nTap the button below to start.',
   ),
   botHelp: d('HL School: test tuzing, havolani yuboring, do\'stlaringiz natijasini ko\'ring.', 'HL School: создай тест, отправь ссылку и смотри результаты друзей.', 'HL School: create a quiz, send the link and see your friends\' scores.'),
-  botOpen: d('Be honest', 'Be honest', 'Be honest'),
+  botOpen: d('HL School', 'HL School', 'HL School'),
   botQuizInvite: d('Sizni test o\'ynashga taklif qilishdi.\n\nBoshlash uchun pastdagi tugmani bosing.', 'Тебя пригласили пройти тест.\n\nНажми кнопку ниже, чтобы начать.', 'You\'ve been invited to take a quiz.\n\nTap the button below to start.'),
   botJoinInvite: d('Siz «{name}» guruhiga taklif qilindingiz.\n\nQo\'shilish uchun pastdagi tugmani bosing.', 'Тебя пригласили в группу «{name}».\n\nНажми кнопку ниже, чтобы вступить.', 'You\'ve been invited to the group "{name}".\n\nTap the button below to join.'),
   botJoinBtn: d('Guruhga qo\'shilish', 'Вступить в группу', 'Join the group'),

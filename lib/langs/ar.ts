@@ -20,7 +20,7 @@ export const ar = {
     certTitle: 'شهادة الصداقة', certAwarded: 'تُمنح إلى', certKnows: 'مدى معرفته بـ', certFriend: 'صديق',
     invTitle: 'محاولة أخرى', invDesc: 'حل هذا الاختبار مرة أخرى', invLabel: 'محاولة',
     botWelcome: 'HL School\n\nما مدى معرفة أصدقائك بك؟ أجب عن 10 أسئلة وأرسل الرابط.\n\nاضغط الزر أدناه للبدء.',
-    botHelp: 'HL School: أنشئ اختباراً، أرسل الرابط، وشاهد نتائج أصدقائك.', botOpen: 'Be honest',
+    botHelp: 'HL School: أنشئ اختباراً، أرسل الرابط، وشاهد نتائج أصدقائك.', botOpen: 'HL School',
     botQuizInvite: 'تمت دعوتك إلى اختبار.\n\nاضغط الزر أدناه للبدء.', botJoinInvite: 'تمت دعوتك إلى المجموعة «{name}».\n\nاضغط الزر أدناه للانضمام.', botJoinBtn: 'الانضمام إلى المجموعة',
     errAuth: 'تعذّر تأكيد الدخول. افتح التطبيق من داخل Telegram.', errAnswers: 'أجب عن جميع الأسئلة', errOwn: 'لا يمكنك حل اختبارك الخاص', errPay: 'يلزم الدفع لمحاولة أخرى', errBusy: 'انتظر قليلاً ثم حاول مجدداً', errLimit: 'تم الوصول إلى حد عدد الاختبارات',
     tabFriends: "ترتيب الأصدقاء", friendsCount: "{n} صديق", friendsNote: "الترتيب حسب عدد من حلّوا اختبارك. تظهر الأسماء الأولى فقط.",

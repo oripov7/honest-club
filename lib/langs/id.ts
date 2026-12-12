@@ -20,7 +20,7 @@ export const id = {
     certTitle: 'Sertifikat Persahabatan', certAwarded: 'Diberikan kepada', certKnows: 'Seberapa kenal dengan', certFriend: 'Teman',
     invTitle: 'Percobaan lagi', invDesc: 'Kerjakan kuis ini sekali lagi', invLabel: 'Percobaan',
     botWelcome: 'HL School\n\nSeberapa kenal teman-temanmu denganmu? Jawab 10 pertanyaan dan kirim tautannya.\n\nTekan tombol di bawah untuk mulai.',
-    botHelp: 'HL School: buat kuis, kirim tautan, dan lihat hasil teman-temanmu.', botOpen: 'Be honest',
+    botHelp: 'HL School: buat kuis, kirim tautan, dan lihat hasil teman-temanmu.', botOpen: 'HL School',
     botQuizInvite: 'Kamu diundang main kuis.\n\nTekan tombol di bawah untuk mulai.', botJoinInvite: 'Kamu diundang ke grup «{name}».\n\nTekan tombol di bawah untuk bergabung.', botJoinBtn: 'Gabung grup',
     errAuth: 'Masuk gagal diverifikasi. Buka aplikasi di dalam Telegram.', errAnswers: 'Jawab semua pertanyaan', errOwn: 'Kamu tidak bisa mengerjakan kuis sendiri', errPay: 'Perlu pembayaran untuk mencoba lagi', errBusy: 'Tunggu sebentar lalu coba lagi', errLimit: 'Batas jumlah kuis tercapai',
     tabFriends: "Peringkat teman", friendsCount: "{n} teman", friendsNote: "Diurutkan berdasarkan jumlah orang yang mengerjakan kuismu. Hanya nama depan yang ditampilkan.",

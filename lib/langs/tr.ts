@@ -20,7 +20,7 @@ export const tr = {
     certTitle: 'Dostluk Sertifikası', certAwarded: 'Sahibi', certKnows: 'Ne kadar tanıyor', certFriend: 'Arkadaş',
     invTitle: 'Tekrar deneme', invDesc: 'Bu testi bir kez daha çöz', invLabel: 'Deneme',
     botWelcome: 'HL School\n\nArkadaşların seni ne kadar tanıyor? 10 soruyu yanıtla ve bağlantıyı gönder.\n\nBaşlamak için aşağıdaki düğmeye bas.',
-    botHelp: 'HL School: test oluştur, bağlantıyı gönder, arkadaşlarının sonuçlarını gör.', botOpen: 'Be honest',
+    botHelp: 'HL School: test oluştur, bağlantıyı gönder, arkadaşlarının sonuçlarını gör.', botOpen: 'HL School',
     botQuizInvite: 'Bir teste davet edildin.\n\nBaşlamak için aşağıdaki düğmeye bas.', botJoinInvite: '«{name}» grubuna davet edildin.\n\nKatılmak için aşağıdaki düğmeye bas.', botJoinBtn: 'Gruba katıl',
     errAuth: 'Giriş doğrulanamadı. Uygulamayı Telegram içinden aç.', errAnswers: 'Lütfen tüm soruları yanıtla', errOwn: 'Kendi testini çözemezsin', errPay: 'Tekrar deneme için ödeme gerekli', errBusy: 'Biraz bekle ve tekrar dene', errLimit: 'Test sayısı sınırına ulaşıldı',
     tabFriends: "Arkadaş sıralaması", friendsCount: "{n} arkadaş", friendsNote: "Sıralama, testini çözen kişi sayısına göre yapılır. Yalnızca ilk adlar gösterilir.",
