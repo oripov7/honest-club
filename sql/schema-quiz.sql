@@ -1,5 +1,5 @@
 -- =====================================================================
--- HONEST CLUB: TEST O'YINI UCHUN QO'SHIMCHA JADVALLAR (2-QADAM)
+-- HL ACADEMY: TEST O'YINI UCHUN QO'SHIMCHA JADVALLAR (2-QADAM)
 -- Supabase > SQL Editor > New query ga to'liq nusxalab joylashtiring va "Run" bosing.
 -- Mavjud ma'lumotlarga tegmaydi, qayta ishga tushirsangiz ham xavfsiz.
 -- =====================================================================

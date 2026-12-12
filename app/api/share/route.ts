@@ -45,7 +45,7 @@ export async function POST(req: Request) {
       type: 'article',
       id: `join_${group.invite_code}`,
       title: group.name,
-      description: 'Honest Club: guruhga taklif',
+      description: 'HL Academy: guruhga taklif',
       input_message_content: {
         message_text:
           `«${group.name}» guruhiga qo'shiling.\n\n` +

@@ -4,7 +4,7 @@ import Script from 'next/script';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Honest Club',
+  title: 'HL Academy',
   description: 'Do\'stlaringiz bilan birga bo\'ling: ro\'zani birga tuting, yaxshi amallarni ko\'paytiring.',
 };
 

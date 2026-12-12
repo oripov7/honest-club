@@ -105,7 +105,7 @@ export function Onboarding({ me, refresh, done }: { me: MeResponse; refresh: () 
     <>
       <div className="center-top">
         <Seal size={44} />
-        <div className="brand" style={{ marginTop: 10 }}>Honest Club</div>
+        <div className="brand" style={{ marginTop: 10 }}>HL Academy</div>
         <Ornament />
       </div>
 
