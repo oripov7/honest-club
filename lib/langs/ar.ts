@@ -23,6 +23,7 @@ export const ar = {
     botHelp: 'Honest Club: أنشئ اختباراً، أرسل الرابط، وشاهد نتائج أصدقائك.', botOpen: 'Be honest',
     botQuizInvite: 'تمت دعوتك إلى اختبار.\n\nاضغط الزر أدناه للبدء.', botJoinInvite: 'تمت دعوتك إلى المجموعة «{name}».\n\nاضغط الزر أدناه للانضمام.', botJoinBtn: 'الانضمام إلى المجموعة',
     errAuth: 'تعذّر تأكيد الدخول. افتح التطبيق من داخل Telegram.', errAnswers: 'أجب عن جميع الأسئلة', errOwn: 'لا يمكنك حل اختبارك الخاص', errPay: 'يلزم الدفع لمحاولة أخرى', errBusy: 'انتظر قليلاً ثم حاول مجدداً', errLimit: 'تم الوصول إلى حد عدد الاختبارات',
+    tabFriends: "ترتيب الأصدقاء", friendsCount: "{n} صديق", friendsNote: "الترتيب حسب عدد من حلّوا اختبارك. تظهر الأسماء الأولى فقط.",
     board: 'الترتيب', boardSub: 'قلعة المناطق والدول', tabRegions: 'قلعة المناطق', tabCountries: 'قلعة الدول', people: '{n} شخص',
     yourRegion: 'منطقتك', pickRegion: 'اختر منطقتك', yourCountry: 'بلدك', boardNote: 'يُحدَّد البلد بشكل تقريبي. يُحفظ البلد والمنطقة فقط ولا يظهر اسمك.', boardEmpty: 'لا توجد بيانات بعد', castleMine: 'قلعة أصدقائك',
     settings: 'الإعدادات', language: 'اللغة', theme: 'المظهر', themeAuto: 'تلقائي', themeLight: 'نهار', themeDark: 'ليل', regionLabel: 'المنطقة', countryLabel: 'البلد', notSet: 'غير محدد', ramazonPrivacy: 'خصوصية رمضان',

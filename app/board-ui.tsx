@@ -13,7 +13,8 @@ const Castle = dynamic(() => import('./castle3d'), {
 });
 
 type Item = { code: string; n: number };
-type Board = { countries: Item[]; regions: Item[]; myCountry: string | null; myRegion: string | null };
+type Friend = { key: string; name: string; country: string | null; n: number; mine: boolean };
+type Board = { friends?: Friend[]; countries: Item[]; regions: Item[]; myCountry: string | null; myRegion: string | null };
 
 type P = {
   me: MeResponse;
@@ -39,7 +40,7 @@ export function BoardScreen({ me, go, flash }: P) {
   const lang = me.me.lang;
   const [data, setData] = useState<Board | null>(null);
   const [error, setError] = useState('');
-  const [tab, setTab] = useState<'regions' | 'countries'>('regions');
+  const [tab, setTab] = useState<'regions' | 'countries' | 'friends'>('regions');
 
   function load() {
     return api<Board>('/api/board').then(setData).catch((e) => setError((e as Error).message));
@@ -68,6 +69,14 @@ export function BoardScreen({ me, go, flash }: P) {
         mine: data.myRegion === r.code,
       })).sort((a, b) => b.n - a.n || a.label.localeCompare(b.label));
     }
+    if (tab === 'friends') {
+      return (data.friends ?? []).map((x) => ({
+        key: x.key,
+        label: `${x.country ? flag(x.country) + ' ' : ''}${x.name}`,
+        n: x.n,
+        mine: x.mine,
+      }));
+    }
     return data.countries.map((x) => ({
       key: x.code,
       label: `${flag(x.code)} ${countryName(x.code, lang)}`.trim(),
@@ -91,6 +100,9 @@ export function BoardScreen({ me, go, flash }: P) {
         </button>
         <button className={'lang' + (tab === 'countries' ? ' on' : '')} onClick={() => setTab('countries')}>
           {t(lang, 'tabCountries')}
+        </button>
+        <button className={'lang' + (tab === 'friends' ? ' on' : '')} onClick={() => setTab('friends')}>
+          {t(lang, 'tabFriends')}
         </button>
       </div>
 
@@ -134,7 +146,7 @@ export function BoardScreen({ me, go, flash }: P) {
               <div className="grow">
                 <div className="row between">
                   <span>{r.label}</span>
-                  <span className="muted small">{t(lang, 'people', { n: r.n })}</span>
+                  <span className="muted small">{t(lang, tab === 'friends' ? 'friendsCount' : 'people', { n: r.n })}</span>
                 </div>
                 <div className="board-bar">
                   <i style={{ width: `${(r.n / max) * 100}%` }} />
@@ -146,7 +158,7 @@ export function BoardScreen({ me, go, flash }: P) {
       )}
 
       <p className="muted small" style={{ marginTop: 16 }}>
-        {t(lang, 'boardNote')}
+        {t(lang, tab === 'friends' ? 'friendsNote' : 'boardNote')}
       </p>
     </>
   );

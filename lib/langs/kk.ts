@@ -23,6 +23,7 @@ export const kk = {
     botHelp: 'Honest Club: тест жаса, сілтемені жібер және достарыңның нәтижесін көр.', botOpen: 'Be honest',
     botQuizInvite: 'Сені тест ойнауға шақырды.\n\nБастау үшін төмендегі батырманы бас.', botJoinInvite: 'Сені «{name}» тобына шақырды.\n\nҚосылу үшін төмендегі батырманы бас.', botJoinBtn: 'Топқа қосылу',
     errAuth: 'Кіру расталмады. Қолданбаны Telegram ішінен ашыңыз.', errAnswers: 'Барлық сұраққа жауап беріңіз', errOwn: 'Өз тестіңізді шешуге болмайды', errPay: 'Қайта көру үшін төлем қажет', errBusy: 'Біраз күтіп, қайталап көріңіз', errLimit: 'Тест саны шегіне жетті',
+    tabFriends: "Достар рейтингі", friendsCount: "{n} дос", friendsNote: "Тестіңізді шешкен адам санына қарай. Тек аты көрсетіледі.",
     board: 'Рейтинг', boardSub: 'Өңірлер мен елдер қамалы', tabRegions: 'Өңірлер қамалы', tabCountries: 'Елдер қамалы', people: '{n} адам',
     yourRegion: 'Сенің өңіріңіз', pickRegion: 'Өңіріңізді таңдаңыз', yourCountry: 'Сенің еліңіз', boardNote: 'Ел шамамен анықталады. Тек ел мен өңір сақталады, атыңыз көрсетілмейді.', boardEmpty: 'Әзірге дерек жоқ', castleMine: 'Достарыңның қамалы',
     settings: 'Баптаулар', language: 'Тіл', theme: 'Тақырып', themeAuto: 'Авто', themeLight: 'Күн', themeDark: 'Түн', regionLabel: 'Өңір', countryLabel: 'Ел', notSet: 'Таңдалмаған', ramazonPrivacy: 'Рамазан құпиялылығы',

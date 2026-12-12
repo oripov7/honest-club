@@ -23,6 +23,7 @@ export const fa = {
     botHelp: 'Honest Club: آزمون بساز، پیوند را بفرست و نتیجه دوستانت را ببین.', botOpen: 'Be honest',
     botQuizInvite: 'به یک آزمون دعوت شده‌ای.\n\nبرای شروع دکمه زیر را بزن.', botJoinInvite: 'به گروه «{name}» دعوت شده‌ای.\n\nبرای پیوستن دکمه زیر را بزن.', botJoinBtn: 'پیوستن به گروه',
     errAuth: 'ورود تأیید نشد. برنامه را داخل Telegram باز کن.', errAnswers: 'به همه سؤال‌ها پاسخ بده', errOwn: 'نمی‌توانی آزمون خودت را حل کنی', errPay: 'برای تلاش دوباره پرداخت لازم است', errBusy: 'کمی صبر کن و دوباره تلاش کن', errLimit: 'به سقف تعداد آزمون رسیده‌ای',
+    tabFriends: "رتبه‌بندی دوستان", friendsCount: "{n} دوست", friendsNote: "بر اساس تعداد کسانی که آزمون شما را حل کرده‌اند. فقط نام کوچک نمایش داده می‌شود.",
     board: 'رده‌بندی', boardSub: 'قلعه منطقه‌ها و کشورها', tabRegions: 'قلعه منطقه‌ها', tabCountries: 'قلعه کشورها', people: '{n} نفر',
     yourRegion: 'منطقه تو', pickRegion: 'منطقه‌ات را انتخاب کن', yourCountry: 'کشور تو', boardNote: 'کشور به‌صورت تقریبی تشخیص داده می‌شود. فقط کشور و منطقه ذخیره می‌شود و نام تو نمایش داده نمی‌شود.', boardEmpty: 'هنوز داده‌ای نیست', castleMine: 'قلعه دوستانت',
     settings: 'تنظیمات', language: 'زبان', theme: 'پوسته', themeAuto: 'خودکار', themeLight: 'روز', themeDark: 'شب', regionLabel: 'منطقه', countryLabel: 'کشور', notSet: 'انتخاب نشده', ramazonPrivacy: 'حریم خصوصی رمضان',

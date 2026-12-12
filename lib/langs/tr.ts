@@ -23,6 +23,7 @@ export const tr = {
     botHelp: 'Honest Club: test oluştur, bağlantıyı gönder, arkadaşlarının sonuçlarını gör.', botOpen: 'Be honest',
     botQuizInvite: 'Bir teste davet edildin.\n\nBaşlamak için aşağıdaki düğmeye bas.', botJoinInvite: '«{name}» grubuna davet edildin.\n\nKatılmak için aşağıdaki düğmeye bas.', botJoinBtn: 'Gruba katıl',
     errAuth: 'Giriş doğrulanamadı. Uygulamayı Telegram içinden aç.', errAnswers: 'Lütfen tüm soruları yanıtla', errOwn: 'Kendi testini çözemezsin', errPay: 'Tekrar deneme için ödeme gerekli', errBusy: 'Biraz bekle ve tekrar dene', errLimit: 'Test sayısı sınırına ulaşıldı',
+    tabFriends: "Arkadaş sıralaması", friendsCount: "{n} arkadaş", friendsNote: "Sıralama, testini çözen kişi sayısına göre yapılır. Yalnızca ilk adlar gösterilir.",
     board: 'Sıralama', boardSub: 'Bölgeler ve ülkeler kalesi', tabRegions: 'Bölgeler kalesi', tabCountries: 'Ülkeler kalesi', people: '{n} kişi',
     yourRegion: 'Bölgen', pickRegion: 'Bölgeni seç', yourCountry: 'Ülken', boardNote: 'Ülke yaklaşık olarak belirlenir. Yalnızca ülke ve bölge saklanır, adın gösterilmez.', boardEmpty: 'Henüz veri yok', castleMine: 'Arkadaşlarının kalesi',
     settings: 'Ayarlar', language: 'Dil', theme: 'Tema', themeAuto: 'Otomatik', themeLight: 'Gündüz', themeDark: 'Gece', regionLabel: 'Bölge', countryLabel: 'Ülke', notSet: 'Seçilmedi', ramazonPrivacy: 'Ramazan gizliliği',

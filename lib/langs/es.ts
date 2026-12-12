@@ -23,6 +23,7 @@ export const es = {
     botHelp: 'Honest Club: crea un test, envía el enlace y mira los resultados de tus amigos.', botOpen: 'Be honest',
     botQuizInvite: 'Te han invitado a un test.\n\nPulsa el botón de abajo para empezar.', botJoinInvite: 'Te han invitado al grupo «{name}».\n\nPulsa el botón de abajo para unirte.', botJoinBtn: 'Unirme al grupo',
     errAuth: 'No se pudo verificar el acceso. Abre la app dentro de Telegram.', errAnswers: 'Responde todas las preguntas', errOwn: 'No puedes hacer tu propio test', errPay: 'Se requiere pago para otro intento', errBusy: 'Espera un momento e inténtalo de nuevo', errLimit: 'Se alcanzó el límite de tests',
+    tabFriends: "Ranking de amigos", friendsCount: "{n} amigos", friendsNote: "Se ordena por cuántas personas resolvieron tu test. Solo se muestran los nombres de pila.",
     board: 'Clasificación', boardSub: 'Castillo de regiones y países', tabRegions: 'Castillo de regiones', tabCountries: 'Castillo de países', people: '{n} personas',
     yourRegion: 'Tu región', pickRegion: 'Elige tu región', yourCountry: 'Tu país', boardNote: 'El país se detecta de forma aproximada. Solo se guardan país y región; tu nombre nunca se muestra.', boardEmpty: 'Aún no hay datos', castleMine: 'El castillo de tus amigos',
     settings: 'Ajustes', language: 'Idioma', theme: 'Tema', themeAuto: 'Auto', themeLight: 'Día', themeDark: 'Noche', regionLabel: 'Región', countryLabel: 'País', notSet: 'Sin elegir', ramazonPrivacy: 'Privacidad de Ramadán',
