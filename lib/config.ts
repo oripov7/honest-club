@@ -32,10 +32,3 @@ export const OWNER_IDS: number[] = (process.env.OWNER_TG_IDS ?? '')
 /** Qabul xati rasmida ko'rinadigan nom */
 export const BRAND = 'HL School';
 
-/**
- * Ixtiyoriy: o'z qabul xati rasmingiz. Faylni `assets/welcome-letter.jpg` nomi bilan qo'ying.
- * Fayl bo'lsa, xat shu rasm ustiga ism yozib yuboriladi; bo'lmasa, tayyor xat chiziladi.
- * x, y: ism markazining rasmdagi o'rni (0 dan 1 gacha: x chapdan o'ngga, y tepadan pastga).
- * w: ism uchun ajratilgan kenglik (rasm kengligining ulushi), size: eng katta shrift (rasm kengligi ulushi).
- */
-export const WELCOME_NAME = { x: 0.5, y: 0.4, w: 0.6, size: 0.075, color: '#0B172B' };
