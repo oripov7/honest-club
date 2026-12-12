@@ -8,13 +8,16 @@ import { BRAND, WELCOME_NAME } from './config';
 
 const ASSETS = path.join(process.cwd(), 'assets');
 const FF = 'Playfair, PlayfairExt, PlayfairCyr, NotoSerifCyrExt, NaskhAr';
+// Ism uchun qo'lyozma shrift (faqat lotin); boshqa yozuvlar avtomatik Playfair'ga o'tadi
+const NAME_FF = 'Italianno, ' + FF;
+const isLatin = (s: string) => /^[\p{Script=Latin}\s’.\-]+$/u.test(s);
 
-type FontDef = { name: string; data: Buffer; weight: 500 | 600; style: 'normal' };
+type FontDef = { name: string; data: Buffer; weight: 400 | 500 | 600; style: 'normal' };
 let fonts: FontDef[] | null = null;
 function loadFonts(): FontDef[] {
   if (!fonts) {
     const read = (f: string) => fs.readFileSync(path.join(ASSETS, 'fonts', f));
-    fonts = [];
+    fonts = [{ name: 'Italianno', data: read('italianno-latin-400-normal.woff'), weight: 400, style: 'normal' }];
     for (const [n, s] of [['', 'latin'], ['Ext', 'latin-ext'], ['Cyr', 'cyrillic']] as const) {
       for (const w of [500, 600] as const) fonts.push({ name: 'Playfair' + n, data: read(`playfair-display-${s}-${w}-normal.woff`), weight: w, style: 'normal' });
     }
@@ -41,7 +44,9 @@ async function renderCustom(file: string, name: string): Promise<Buffer> {
   const bg = 'data:image/jpeg;base64,' + (await sharp(file).resize(W, H).jpeg({ quality: 90 }).toBuffer()).toString('base64');
   const boxW = Math.round(WELCOME_NAME.w * W);
   const maxSize = Math.round(WELCOME_NAME.size * W);
-  const size = Math.max(24, Math.min(maxSize, Math.floor(boxW / (Math.max(name.length, 1) * 0.66))));
+  const latin = isLatin(name);
+  const k = latin ? 0.42 : 0.66;
+  const size = Math.max(24, Math.min(Math.round(maxSize * (latin ? 1.3 : 1)), Math.floor(boxW / (Math.max(name.length, 1) * k))));
   const el = (
     <div style={{ width: W, height: H, display: 'flex', position: 'relative' }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -54,8 +59,8 @@ async function renderCustom(file: string, name: string): Promise<Buffer> {
           width: boxW,
           display: 'flex',
           justifyContent: 'center',
-          fontFamily: FF,
-          fontWeight: 600,
+          fontFamily: latin ? NAME_FF : FF,
+          fontWeight: latin ? 400 : 600,
           fontSize: size,
           color: WELCOME_NAME.color,
         }}
@@ -72,7 +77,10 @@ export async function renderWelcome(rawName: string): Promise<Buffer> {
   const name = cleanName(rawName, 'Friend');
   const custom = path.join(ASSETS, 'welcome-letter.jpg');
   if (fs.existsSync(custom)) return renderCustom(custom, name);
-  const size = Math.max(40, Math.min(104, Math.floor(760 / (name.length * 0.7))));
+  const latin = isLatin(name);
+  const size = latin
+    ? Math.max(60, Math.min(150, Math.floor(780 / (name.length * 0.43))))
+    : Math.max(40, Math.min(104, Math.floor(760 / (name.length * 0.7))));
 
   const el = (
     <div
@@ -108,7 +116,7 @@ export async function renderWelcome(rawName: string): Promise<Buffer> {
         <div style={{ display: 'flex', width: 220, height: 2, background: '#B08D57', marginTop: 22 }} />
 
         <div style={{ display: 'flex', marginTop: 70, fontSize: 46, color: '#4F586B', fontWeight: 500 }}>Dear</div>
-        <div style={{ display: 'flex', marginTop: 14, fontSize: size, color: '#0B172B', fontWeight: 600, maxWidth: 780, justifyContent: 'center' }}>
+        <div style={{ display: 'flex', marginTop: 14, fontSize: size, color: '#0B172B', fontFamily: latin ? NAME_FF : FF, fontWeight: latin ? 400 : 600, maxWidth: 780, justifyContent: 'center' }}>
           {name},
         </div>
 
