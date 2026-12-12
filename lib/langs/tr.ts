@@ -19,6 +19,7 @@ export const tr = {
     inviteText: '{name} seni bir teste davet ediyor: onu ne kadar tanıyorsun?\n\n10 soru, sonuç sertifikada.', inviteTitle: 'Hogwarts: test', playBtn: 'Oyna', notifyOwner: 'Yeni sonuç: {name} — {percent}%',
     certTitle: 'Dostluk Sertifikası', certAwarded: 'Sahibi', certKnows: 'Ne kadar tanıyor', certFriend: 'Arkadaş',
     invTitle: 'Tekrar deneme', invDesc: 'Bu testi bir kez daha çöz', invLabel: 'Deneme',
+    welcomeCongrats: "Tebrikler, değerli {name}!",
     botWelcome: 'Hogwarts\n\nArkadaşların seni ne kadar tanıyor? 10 soruyu yanıtla ve bağlantıyı gönder.\n\nBaşlamak için aşağıdaki düğmeye bas.',
     botHelp: 'Hogwarts: test oluştur, bağlantıyı gönder, arkadaşlarının sonuçlarını gör.', botOpen: 'Hogwarts',
     botQuizInvite: 'Bir teste davet edildin.\n\nBaşlamak için aşağıdaki düğmeye bas.', botJoinInvite: '«{name}» grubuna davet edildin.\n\nKatılmak için aşağıdaki düğmeye bas.', botJoinBtn: 'Gruba katıl',

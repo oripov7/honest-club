@@ -87,6 +87,7 @@ const S: Record<string, Base> = {
   invLabel: d('Qayta urinish', 'Попытка', 'Attempt'),
 
   // bot xabarlari
+  welcomeCongrats: d('Tabriklaymiz, hurmatli {name}!', 'Поздравляем, дорогой(ая) {name}!', 'Congratulations, Dear {name}!'),
   botWelcome: d(
     'HL School\n\nDo\'stlaring seni qanchalik taniydi? 10 ta savolga javob ber va havolani yubor.\n\nBoshlash uchun pastdagi tugmani bosing.',
     'HL School\n\nНасколько хорошо тебя знают друзья? Ответь на 10 вопросов и отправь ссылку.\n\nНажми кнопку ниже, чтобы начать.',

@@ -19,6 +19,7 @@ export const fa = {
     inviteText: '{name} تو را به یک آزمون دعوت می‌کند: او را چقدر می‌شناسی؟\n\n۱۰ سؤال، نتیجه روی گواهی.', inviteTitle: 'Hogwarts: آزمون', playBtn: 'بازی', notifyOwner: 'نتیجه جدید: {name} — {percent}%',
     certTitle: 'گواهی دوستی', certAwarded: 'اهدا به', certKnows: 'چقدر می‌شناسد', certFriend: 'دوست',
     invTitle: 'یک تلاش دیگر', invDesc: 'این آزمون را یک بار دیگر حل کن', invLabel: 'تلاش',
+    welcomeCongrats: "تبریک، {name} عزیز!",
     botWelcome: 'HL School\n\nدوستانت تو را چقدر می‌شناسند؟ به ۱۰ سؤال پاسخ بده و پیوند را بفرست.\n\nبرای شروع دکمه زیر را بزن.',
     botHelp: 'Hogwarts: آزمون بساز، پیوند را بفرست و نتیجه دوستانت را ببین.', botOpen: 'Hogwarts',
     botQuizInvite: 'به یک آزمون دعوت شده‌ای.\n\nبرای شروع دکمه زیر را بزن.', botJoinInvite: 'به گروه «{name}» دعوت شده‌ای.\n\nبرای پیوستن دکمه زیر را بزن.', botJoinBtn: 'پیوستن به گروه',

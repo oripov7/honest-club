@@ -5,6 +5,8 @@ import { normLang } from '@/lib/quiz';
 import { appBaseUrl, botUsername, tg } from '@/lib/telegram';
 import { MINIAPP_SHORT_NAME } from '@/lib/config';
 import { buildAppLink } from '@/lib/shared';
+import { welcomeSig } from '@/lib/welcome';
+import { cleanName } from '@/lib/certificate';
 
 export const dynamic = 'force-dynamic';
 
@@ -116,6 +118,7 @@ export async function POST(req: Request) {
           }
         }
 
+        await sendWelcomeLetter(chatId, msg.from, lang, base);
         await tg('sendMessage', {
           chat_id: chatId,
           text: t(lang, 'botWelcome'),
@@ -134,4 +137,24 @@ export async function POST(req: Request) {
     console.error('bot webhook error', e);
   }
   return new Response('ok');
+}
+
+/** Ismi yozilgan qabul xati rasmi + tabrik matni. Xato bo'lsa, oddiy salomlashuv davom etadi. */
+async function sendWelcomeLetter(
+  chatId: number,
+  from: { id: number; first_name?: string; username?: string },
+  lang: Parameters<typeof t>[0],
+  base: string,
+) {
+  try {
+    if (!base) return;
+    const name = cleanName(from.first_name ?? from.username ?? '', 'Friend');
+    await tg('sendPhoto', {
+      chat_id: chatId,
+      photo: `${base}/api/welcome/${from.id}.${welcomeSig(from.id)}.jpg`,
+      caption: t(lang, 'welcomeCongrats', { name }),
+    });
+  } catch (e) {
+    console.error('welcome letter error', e);
+  }
 }

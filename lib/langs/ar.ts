@@ -19,6 +19,7 @@ export const ar = {
     inviteText: 'يدعوك {name} إلى اختبار: ما مدى معرفتك به؟\n\n10 أسئلة، والنتيجة على شهادة.', inviteTitle: 'Hogwarts: اختبار', playBtn: 'العب', notifyOwner: 'نتيجة جديدة: {name} — {percent}%',
     certTitle: 'شهادة الصداقة', certAwarded: 'تُمنح إلى', certKnows: 'مدى معرفته بـ', certFriend: 'صديق',
     invTitle: 'محاولة أخرى', invDesc: 'حل هذا الاختبار مرة أخرى', invLabel: 'محاولة',
+    welcomeCongrats: "تهانينا، عزيزي {name}!",
     botWelcome: 'Hogwarts\n\nما مدى معرفة أصدقائك بك؟ أجب عن 10 أسئلة وأرسل الرابط.\n\nاضغط الزر أدناه للبدء.',
     botHelp: 'HL School: أنشئ اختباراً، أرسل الرابط، وشاهد نتائج أصدقائك.', botOpen: 'Hogwarts',
     botQuizInvite: 'تمت دعوتك إلى اختبار.\n\nاضغط الزر أدناه للبدء.', botJoinInvite: 'تمت دعوتك إلى المجموعة «{name}».\n\nاضغط الزر أدناه للانضمام.', botJoinBtn: 'الانضمام إلى المجموعة',

@@ -19,6 +19,7 @@ export const kk = {
     inviteText: '{name} сені тестке шақырады: оны қаншалықты білесің?\n\n10 сұрақ, нәтиже сертификатта.', inviteTitle: 'Hogwarts: тест', playBtn: 'Ойнау', notifyOwner: 'Жаңа нәтиже: {name} — {percent}%',
     certTitle: 'Достық сертификаты', certAwarded: 'Берілді', certKnows: 'Қаншалықты біледі', certFriend: 'Дос',
     invTitle: 'Тағы бір әрекет', invDesc: 'Осы тестті тағы бір рет шешу', invLabel: 'Әрекет',
+    welcomeCongrats: "Құттықтаймыз, құрметті {name}!",
     botWelcome: 'Hogwarts\n\nДостарың сені қаншалықты біледі? 10 сұраққа жауап беріп, сілтемені жібер.\n\nБастау үшін төмендегі батырманы бас.',
     botHelp: 'Hogwarts: тест жаса, сілтемені жібер және достарыңның нәтижесін көр.', botOpen: 'Hogwarts',
     botQuizInvite: 'Сені тест ойнауға шақырды.\n\nБастау үшін төмендегі батырманы бас.', botJoinInvite: 'Сені «{name}» тобына шақырды.\n\nҚосылу үшін төмендегі батырманы бас.', botJoinBtn: 'Топқа қосылу',

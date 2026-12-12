@@ -19,6 +19,7 @@ export const id = {
     inviteText: '{name} mengajakmu main kuis: seberapa kenal kamu dengannya?\n\n10 pertanyaan, hasilnya di sertifikat.', inviteTitle: 'Hogwarts: kuis', playBtn: 'Main', notifyOwner: 'Hasil baru: {name} — {percent}%',
     certTitle: 'Sertifikat Persahabatan', certAwarded: 'Diberikan kepada', certKnows: 'Seberapa kenal dengan', certFriend: 'Teman',
     invTitle: 'Percobaan lagi', invDesc: 'Kerjakan kuis ini sekali lagi', invLabel: 'Percobaan',
+    welcomeCongrats: "Selamat, {name} yang terhormat!",
     botWelcome: 'Hogwarts\n\nSeberapa kenal teman-temanmu denganmu? Jawab 10 pertanyaan dan kirim tautannya.\n\nTekan tombol di bawah untuk mulai.',
     botHelp: 'Hogwarts: buat kuis, kirim tautan, dan lihat hasil teman-temanmu.', botOpen: 'Hogwarts',
     botQuizInvite: 'Kamu diundang main kuis.\n\nTekan tombol di bawah untuk mulai.', botJoinInvite: 'Kamu diundang ke grup «{name}».\n\nTekan tombol di bawah untuk bergabung.', botJoinBtn: 'Gabung grup',

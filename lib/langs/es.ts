@@ -19,6 +19,7 @@ export const es = {
     inviteText: '{name} te invita a un test: ¿cuánto lo conoces?\n\n10 preguntas, el resultado va a un certificado.', inviteTitle: 'Hogwarts: test', playBtn: 'Jugar', notifyOwner: 'Nuevo resultado: {name} — {percent}%',
     certTitle: 'Certificado de Amistad', certAwarded: 'Otorgado a', certKnows: 'Cuánto conoce a', certFriend: 'Amigo',
     invTitle: 'Otro intento', invDesc: 'Hacer este test una vez más', invLabel: 'Intento',
+    welcomeCongrats: "¡Felicidades, estimado/a {name}!",
     botWelcome: 'Hogwarts\n\n¿Cuánto te conocen tus amigos? Responde 10 preguntas y envía el enlace.\n\nPulsa el botón de abajo para empezar.',
     botHelp: 'Hogwarts: crea un test, envía el enlace y mira los resultados de tus amigos.', botOpen: 'Hogwarts',
     botQuizInvite: 'Te han invitado a un test.\n\nPulsa el botón de abajo para empezar.', botJoinInvite: 'Te han invitado al grupo «{name}».\n\nPulsa el botón de abajo para unirte.', botJoinBtn: 'Unirme al grupo',
