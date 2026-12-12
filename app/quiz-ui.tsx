@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { api, tgApp, type View } from './client';
 import { LANGS, QUESTIONS, TOTAL, tierOf, type Lang } from '@/lib/quiz';
 import { t } from '@/lib/i18n';
+import { HeroArt, IconCastle, IconCompass, IconLetter, IconMoon, Ornament, Seal } from './art';
 import dynamic from 'next/dynamic';
 
 const Castle = dynamic(() => import('./castle3d'), {
@@ -57,14 +58,19 @@ export function HomeScreen({ me, go, refresh, flash }: P) {
   return (
     <>
       <div className="row between">
-        <div className="brand">Honest Club</div>
+        <div className="brand-row">
+          <Seal />
+          <div className="brand">Honest Club</div>
+        </div>
         <button className="gear" aria-label={t(lang, 'settings')} onClick={() => go({ name: 'prefs' })}>
-          ⚙ {t(lang, 'settings')}
+          <IconCompass /> {t(lang, 'settings')}
         </button>
       </div>
 
-      <h1 style={{ marginTop: 22 }}>{t(lang, 'heroTitle')}</h1>
-      <p className="muted">{t(lang, 'heroText')}</p>
+      <HeroArt />
+      <h1 className="hero-title">{t(lang, 'heroTitle')}</h1>
+      <Ornament />
+      <p className="muted" style={{ textAlign: 'center' }}>{t(lang, 'heroText')}</p>
 
       <div className="btns" style={{ marginTop: 20 }}>
         {me.quiz ? (
@@ -85,6 +91,7 @@ export function HomeScreen({ me, go, refresh, flash }: P) {
 
       <div className="card tap" style={{ marginTop: 16 }} onClick={() => go({ name: 'board' })}>
         <div className="row between">
+          <span className="card-icon"><IconCastle /></span>
           <div className="grow">
             <h3>{t(lang, 'board')}</h3>
             <div className="muted small">{t(lang, 'boardSub')}</div>
@@ -99,6 +106,7 @@ export function HomeScreen({ me, go, refresh, flash }: P) {
         onClick={() => (me.me.ramazonOpen ? go({ name: 'ramazon' }) : flash(t(lang, 'ramazonLocked')))}
       >
         <div className="row between">
+          <span className="card-icon"><IconMoon /></span>
           <div className="grow">
             <h3>
               {lang === 'ar' ? 'رمضان' : lang === 'fa' ? 'رمضان' : lang === 'ru' || lang === 'kk' ? 'Рамадан' : lang === 'uz' ? 'Ramazon' : 'Ramadan'}

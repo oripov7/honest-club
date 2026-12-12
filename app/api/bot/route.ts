@@ -2,7 +2,9 @@ import { db } from '@/lib/db';
 import { ensureUser } from '@/lib/api';
 import { t } from '@/lib/i18n';
 import { normLang } from '@/lib/quiz';
-import { appBaseUrl, tg } from '@/lib/telegram';
+import { appBaseUrl, botUsername, tg } from '@/lib/telegram';
+import { MINIAPP_SHORT_NAME } from '@/lib/config';
+import { buildAppLink } from '@/lib/shared';
 
 export const dynamic = 'force-dynamic';
 
@@ -70,6 +72,15 @@ export async function POST(req: Request) {
 
       if (text === '/id' || text.startsWith('/id@')) {
         await tg('sendMessage', { chat_id: chatId, text: `Telegram ID: ${msg.from.id}` });
+        return new Response('ok');
+      }
+
+      if (text === '/link' || text.startsWith('/link@')) {
+        const me = await botUsername();
+        await tg('sendMessage', {
+          chat_id: chatId,
+          text: `Havola: ${buildAppLink(me, MINIAPP_SHORT_NAME, 'quiz_TEST') ?? '—'}\nMINIAPP_SHORT_NAME: ${MINIAPP_SHORT_NAME ?? 'SOZLANMAGAN'}`,
+        });
         return new Response('ok');
       }
 
