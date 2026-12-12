@@ -15,6 +15,7 @@ import {
   type SeasonInfo,
 } from '@/lib/shared';
 
+import { Onboarding, needsOnboarding } from './onboarding';
 import { api, applyTheme, getThemeMode, tgApp, type View } from './client';
 import { isRtl } from '@/lib/quiz';
 import { HomeScreen, Play, QuizCreate, QuizMine } from './quiz-ui';
@@ -44,6 +45,8 @@ export default function Page() {
   const [noTelegram, setNoTelegram] = useState(false);
   const [fatal, setFatal] = useState('');
   const [toast, setToast] = useState('');
+  const [onb, setOnb] = useState<boolean | null>(null);
+  useEffect(() => setOnb(needsOnboarding()), []);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const flash = useCallback((text: string) => {
@@ -148,7 +151,8 @@ export default function Page() {
 
   return (
     <main className="wrap">
-      {view.name === 'home' && <HomeScreen me={me} refresh={refresh} go={go} flash={flash} />}
+      {view.name === 'home' && onb && <Onboarding me={me} refresh={refresh} done={() => setOnb(false)} />}
+      {view.name === 'home' && onb === false && <HomeScreen me={me} refresh={refresh} go={go} flash={flash} />}
       {view.name === 'prefs' && <PrefsScreen me={me} refresh={refresh} go={go} flash={flash} />}
       {view.name === 'board' && <BoardScreen me={me} refresh={refresh} go={go} flash={flash} />}
       {view.name === 'ramazon' && <Ramazon me={me} refresh={refresh} go={go} flash={flash} />}
