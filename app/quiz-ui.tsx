@@ -60,7 +60,7 @@ export function HomeScreen({ me, go, refresh, flash }: P) {
       <div className="row between">
         <div className="brand-row">
           <Seal />
-          <div className="brand">HL Academy</div>
+          <div className="brand">HL School</div>
         </div>
         <button className="gear" aria-label={t(lang, 'settings')} onClick={() => go({ name: 'prefs' })}>
           <IconCompass /> {t(lang, 'settings')}
@@ -468,7 +468,7 @@ export function Play({ me, go, flash, refresh, code }: P & { code: string }) {
     return (
       <>
         {back}
-        <div className="brand">HL Academy</div>
+        <div className="brand">HL School</div>
         <h1>{t(lang, 'playTitle', { name: info.ownerName })}</h1>
         <p className="muted">{t(lang, 'playText', { name: info.ownerName })}</p>
         <button className="btn" style={{ marginTop: 18 }} onClick={() => setStage('questions')}>
@@ -519,7 +519,7 @@ export function Play({ me, go, flash, refresh, code }: P & { code: string }) {
 
   function download() {
     if (app?.downloadFile && app.isVersionAtLeast?.('8.0')) {
-      app.downloadFile({ url, file_name: 'hl-academy.jpg' });
+      app.downloadFile({ url, file_name: 'hl-school.jpg' });
     } else if (app?.openLink) {
       app.openLink(url);
     } else {

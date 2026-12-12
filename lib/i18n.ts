@@ -67,11 +67,11 @@ const S: Record<string, Base> = {
   storyUnavailable: d('Story uchun Telegram yangilanishi kerak. Rasm yuklab olinadi.', 'Для историй нужно обновить Telegram. Картинка скачается.', 'Update Telegram to share stories. The image will download.'),
 
   // ulashiladigan xabarlar
-  certCaption: d('{percent}% · {g} → {o}\nDo\'stlaring seni qanchalik taniydi? HL Academy\'da bil.', '{percent}% · {g} → {o}\nНасколько хорошо тебя знают друзья? Узнай в HL Academy.', '{percent}% · {g} → {o}\nHow well do your friends know you? Find out in HL Academy.'),
+  certCaption: d('{percent}% · {g} → {o}\nDo\'stlaring seni qanchalik taniydi? HL School\'da bil.', '{percent}% · {g} → {o}\nНасколько хорошо тебя знают друзья? Узнай в HL School.', '{percent}% · {g} → {o}\nHow well do your friends know you? Find out in HL School.'),
   tryToo: d('Men ham sinab ko\'ray', 'Хочу тоже', 'Try it too'),
-  storyText: d('{percent}% · HL Academy\n{link}', '{percent}% · HL Academy\n{link}', '{percent}% · HL Academy\n{link}'),
+  storyText: d('{percent}% · HL School\n{link}', '{percent}% · HL School\n{link}', '{percent}% · HL School\n{link}'),
   inviteText: d('{name} seni testga taklif qiladi: u haqida qanchalik bilasan?\n\n10 ta savol, natija sertifikatda.', '{name} приглашает тебя на тест: насколько хорошо ты знаешь этого человека?\n\n10 вопросов, результат на сертификате.', '{name} invites you to a quiz: how well do you know them?\n\n10 questions, the score goes on a certificate.'),
-  inviteTitle: d('HL Academy: test', 'HL Academy: тест', 'HL Academy: quiz'),
+  inviteTitle: d('HL School: test', 'HL School: тест', 'HL School: quiz'),
   playBtn: d('O\'ynash', 'Играть', 'Play'),
   notifyOwner: d('Yangi natija: {name} — {percent}%', 'Новый результат: {name} — {percent}%', 'New result: {name} — {percent}%'),
 
@@ -88,11 +88,11 @@ const S: Record<string, Base> = {
 
   // bot xabarlari
   botWelcome: d(
-    'HL Academy\n\nDo\'stlaring seni qanchalik taniydi? 10 ta savolga javob ber va havolani yubor.\n\nBoshlash uchun pastdagi tugmani bosing.',
-    'HL Academy\n\nНасколько хорошо тебя знают друзья? Ответь на 10 вопросов и отправь ссылку.\n\nНажми кнопку ниже, чтобы начать.',
-    'HL Academy\n\nHow well do your friends know you? Answer 10 questions and send the link.\n\nTap the button below to start.',
+    'HL School\n\nDo\'stlaring seni qanchalik taniydi? 10 ta savolga javob ber va havolani yubor.\n\nBoshlash uchun pastdagi tugmani bosing.',
+    'HL School\n\nНасколько хорошо тебя знают друзья? Ответь на 10 вопросов и отправь ссылку.\n\nНажми кнопку ниже, чтобы начать.',
+    'HL School\n\nHow well do your friends know you? Answer 10 questions and send the link.\n\nTap the button below to start.',
   ),
-  botHelp: d('HL Academy: test tuzing, havolani yuboring, do\'stlaringiz natijasini ko\'ring.', 'HL Academy: создай тест, отправь ссылку и смотри результаты друзей.', 'HL Academy: create a quiz, send the link and see your friends\' scores.'),
+  botHelp: d('HL School: test tuzing, havolani yuboring, do\'stlaringiz natijasini ko\'ring.', 'HL School: создай тест, отправь ссылку и смотри результаты друзей.', 'HL School: create a quiz, send the link and see your friends\' scores.'),
   botOpen: d('Be honest', 'Be honest', 'Be honest'),
   botQuizInvite: d('Sizni test o\'ynashga taklif qilishdi.\n\nBoshlash uchun pastdagi tugmani bosing.', 'Тебя пригласили пройти тест.\n\nНажми кнопку ниже, чтобы начать.', 'You\'ve been invited to take a quiz.\n\nTap the button below to start.'),
   botJoinInvite: d('Siz «{name}» guruhiga taklif qilindingiz.\n\nQo\'shilish uchun pastdagi tugmani bosing.', 'Тебя пригласили в группу «{name}».\n\nНажми кнопку ниже, чтобы вступить.', 'You\'ve been invited to the group "{name}".\n\nTap the button below to join.'),
