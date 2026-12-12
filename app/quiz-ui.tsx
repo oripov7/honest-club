@@ -60,7 +60,7 @@ export function HomeScreen({ me, go, refresh, flash }: P) {
       <div className="row between">
         <div className="brand-row">
           <Seal />
-          <div className="brand">HL School</div>
+          <div className="brand">Hogwarts</div>
         </div>
         <button className="gear" aria-label={t(lang, 'settings')} onClick={() => go({ name: 'prefs' })}>
           <IconCompass /> {t(lang, 'settings')}
