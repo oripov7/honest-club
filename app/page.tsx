@@ -127,7 +127,7 @@ export default function Page() {
     return (
       <main className="wrap">
         <div className="center">
-          <div className="brand">HL School</div>
+          <div className="brand">Hogwarts</div>
           <h1>Ochilmadi</h1>
           <p className="muted">{fatal}</p>
           <button className="btn ghost" onClick={() => window.location.reload()}>
@@ -142,7 +142,7 @@ export default function Page() {
     return (
       <main className="wrap">
         <div className="center">
-          <div className="brand">HL School</div>
+          <div className="brand">Hogwarts</div>
           <p className="muted">Yuklanmoqda…</p>
         </div>
       </main>
