@@ -23,7 +23,7 @@ export async function GET(req: Request) {
     drop_pending_updates: true,
   });
   const menu = await tg('setChatMenuButton', {
-    menu_button: { type: 'web_app', text: 'HL School', web_app: { url: base } },
+    menu_button: { type: 'web_app', text: 'Hogwarts', web_app: { url: base } },
   });
   const commands = await tg('setMyCommands', {
     commands: [
