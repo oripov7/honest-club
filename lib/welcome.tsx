@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { cleanName } from './certificate';
-import { BRAND } from './config';
+import { BRAND, WELCOME_NAME } from './config';
 
 const ASSETS = path.join(process.cwd(), 'assets');
 const FF = 'Playfair, PlayfairExt, PlayfairCyr, NotoSerifCyrExt, NaskhAr';
@@ -31,8 +31,47 @@ export function welcomeSig(tgId: number): string {
   return crypto.createHmac('sha256', key).update(`welcome:${tgId}`).digest('hex').slice(0, 16);
 }
 
+/** assets/welcome-letter.jpg bor bo'lsa, ismni shu rasm ustiga yozadi */
+async function renderCustom(file: string, name: string): Promise<Buffer> {
+  const meta = await sharp(file).metadata();
+  const srcW = meta.width ?? 1080;
+  const srcH = meta.height ?? 1350;
+  const W = Math.min(1080, srcW);
+  const H = Math.round((srcH * W) / srcW);
+  const bg = 'data:image/jpeg;base64,' + (await sharp(file).resize(W, H).jpeg({ quality: 90 }).toBuffer()).toString('base64');
+  const boxW = Math.round(WELCOME_NAME.w * W);
+  const maxSize = Math.round(WELCOME_NAME.size * W);
+  const size = Math.max(24, Math.min(maxSize, Math.floor(boxW / (Math.max(name.length, 1) * 0.66))));
+  const el = (
+    <div style={{ width: W, height: H, display: 'flex', position: 'relative' }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={bg} width={W} height={H} style={{ position: 'absolute', left: 0, top: 0 }} alt="" />
+      <div
+        style={{
+          position: 'absolute',
+          left: Math.round(WELCOME_NAME.x * W - boxW / 2),
+          top: Math.round(WELCOME_NAME.y * H - size * 0.6),
+          width: boxW,
+          display: 'flex',
+          justifyContent: 'center',
+          fontFamily: FF,
+          fontWeight: 600,
+          fontSize: size,
+          color: WELCOME_NAME.color,
+        }}
+      >
+        {name}
+      </div>
+    </div>
+  );
+  const png = Buffer.from(await new ImageResponse(el, { width: W, height: H, fonts: loadFonts() }).arrayBuffer());
+  return sharp(png).flatten({ background: '#ffffff' }).jpeg({ quality: 92 }).toBuffer();
+}
+
 export async function renderWelcome(rawName: string): Promise<Buffer> {
   const name = cleanName(rawName, 'Friend');
+  const custom = path.join(ASSETS, 'welcome-letter.jpg');
+  if (fs.existsSync(custom)) return renderCustom(custom, name);
   const size = Math.max(40, Math.min(104, Math.floor(760 / (name.length * 0.7))));
 
   const el = (
