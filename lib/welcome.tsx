@@ -1,16 +1,33 @@
+import { ImageResponse } from 'next/og';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { cleanName } from './certificate';
 
-function escapeXml(s: string): string {
-  return s
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&apos;');
+const ASSETS = path.join(process.cwd(), 'assets');
+const FF = 'Playfair, PlayfairExt, PlayfairCyr, NotoSerifCyrExt, NaskhAr';
+const NAME_FF = 'Italianno, ' + FF;
+const isLatin = (s: string) => /^[\p{Script=Latin}\s’.\-]+$/u.test(s);
+
+type FontDef = { name: string; data: Buffer; weight: 400 | 500 | 600; style: 'normal' };
+let fonts: FontDef[] | null = null;
+function loadFonts(): FontDef[] {
+  if (!fonts) {
+    const read = (f: string) => fs.readFileSync(path.join(ASSETS, 'fonts', f));
+    fonts = [{ name: 'Italianno', data: read('italianno-latin-400-normal.woff'), weight: 400, style: 'normal' }];
+    for (const [n, s] of [['', 'latin'], ['Ext', 'latin-ext'], ['Cyr', 'cyrillic']] as const) {
+      for (const w of [500, 600] as const) {
+        fonts.push({ name: 'Playfair' + n, data: read(`playfair-display-${s}-${w}-normal.woff`), weight: w, style: 'normal' });
+      }
+    }
+    for (const [name, file] of [['NotoSerifCyrExt', 'noto-serif-cyrillic-ext'], ['NaskhAr', 'markazi-text-arabic']] as const) {
+      for (const w of [500, 600] as const) {
+        fonts.push({ name, data: read(`${file}-${w}-normal.woff`), weight: w, style: 'normal' });
+      }
+    }
+  }
+  return fonts;
 }
 
 /** Rasm manzili taxmin qilinmasligi uchun imzo (ismni begonalar ko'ra olmasin) */
@@ -21,8 +38,8 @@ export function welcomeSig(tgId: number): string {
 
 function findLetterPath(): string | null {
   const candidates = [
-    path.join(process.cwd(), 'custom-letter.jpg'),
     path.join(process.cwd(), 'public', 'custom-letter.jpg'),
+    path.join(process.cwd(), 'custom-letter.jpg'),
     path.join(process.cwd(), 'assets', 'custom-letter.jpg'),
   ];
   for (const p of candidates) {
@@ -34,50 +51,66 @@ function findLetterPath(): string | null {
 export async function renderWelcome(rawName: string): Promise<Buffer> {
   const name = cleanName(rawName, 'Friend');
   const displayName = `${name},`;
-  const letterPath = findLetterPath();
+  const latin = isLatin(name);
 
+  const letterPath = findLetterPath();
   if (!letterPath) {
-    return sharp({
-      create: { width: 800, height: 1100, channels: 3, background: '#ead8b1' },
-    })
-      .jpeg({ quality: 90 })
-      .toBuffer();
+    throw new Error('custom-letter.jpg topilmadi');
   }
 
-  const base = sharp(letterPath);
-  const meta = await base.metadata();
-  const w = meta.width ?? 800;
-  const h = meta.height ?? 1100;
+  const letterBuf = fs.readFileSync(letterPath);
+  const meta = await sharp(letterBuf).metadata();
+  const w = meta.width ?? 600;
+  const h = meta.height ?? 866;
+  const bgBase64 = `data:image/jpeg;base64,${letterBuf.toString('base64')}`;
 
-  // "Dear" yozuvi rasmning chap tomonida (taxminan ~20% x, ~38% y) joylashgan.
-  // Ismni "Dear"ning o'ng tomoniga qo'yamiz.
-  const xPos = Math.round(w * 0.21);
-  const yPos = Math.round(h * 0.382);
-  const maxWidth = Math.round(w * 0.66);
-  const baseFontSize = Math.max(22, Math.round(h * 0.032));
+  // "Dear" yozuvi rasmning chap tomonida (~20.5% x, ~35.2% y) joylashgan
+  const leftPx = Math.round(w * 0.21);
+  const topPx = Math.round(h * 0.345);
+  const baseSize = latin ? Math.round(h * 0.044) : Math.round(h * 0.032);
   const fontSize =
-    displayName.length > 14
-      ? Math.max(18, Math.round(baseFontSize * (14 / displayName.length)))
-      : baseFontSize;
+    displayName.length > 12
+      ? Math.max(18, Math.round(baseSize * (12 / displayName.length)))
+      : baseSize;
 
-  const svg = Buffer.from(
-    `<svg width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
-      <text
-        x="${xPos}"
-        y="${yPos}"
-        textLength="${Math.min(maxWidth, Math.round(displayName.length * fontSize * 0.52))}"
-        lengthAdjust="spacingAndGlyphs"
-        font-family="Georgia, 'Times New Roman', serif"
-        font-style="italic"
-        font-weight="600"
-        font-size="${fontSize}"
-        fill="#1e1b18"
-      >${escapeXml(displayName)}</text>
-    </svg>`,
+  const el = (
+    <div
+      style={{
+        width: w,
+        height: h,
+        display: 'flex',
+        position: 'relative',
+      }}
+    >
+      <img
+        src={bgBase64}
+        width={w}
+        height={h}
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: w,
+          height: h,
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          left: leftPx,
+          top: topPx,
+          display: 'flex',
+          fontSize,
+          color: '#1f1a16',
+          fontFamily: latin ? NAME_FF : FF,
+          fontWeight: latin ? 400 : 600,
+        }}
+      >
+        {displayName}
+      </div>
+    </div>
   );
 
-  return base
-    .composite([{ input: svg, top: 0, left: 0 }])
-    .jpeg({ quality: 92 })
-    .toBuffer();
+  const png = Buffer.from(await new ImageResponse(el, { width: w, height: h, fonts: loadFonts() }).arrayBuffer());
+  return sharp(png).flatten({ background: '#e7d3aa' }).jpeg({ quality: 92 }).toBuffer();
 }
