@@ -16,9 +16,10 @@ import {
 } from '@/lib/shared';
 
 import { Onboarding, needsOnboarding } from './onboarding';
+import { TabBar } from './tabbar';
 import { api, applyTheme, getThemeMode, tgApp, type View } from './client';
 import { isRtl } from '@/lib/quiz';
-import { HomeScreen, Play, QuizCreate, QuizMine } from './quiz-ui';
+import { HomeScreen, MoreScreen, Play, QuizCreate, QuizMine } from './quiz-ui';
 import { BoardScreen } from './board-ui';
 import { PrefsScreen } from './settings-ui';
 import dynamic from 'next/dynamic';
@@ -154,6 +155,7 @@ export default function Page() {
       {view.name === 'home' && onb && <Onboarding me={me} refresh={refresh} done={() => setOnb(false)} />}
       {view.name === 'home' && onb === false && <HomeScreen me={me} refresh={refresh} go={go} flash={flash} />}
       {view.name === 'prefs' && <PrefsScreen me={me} refresh={refresh} go={go} flash={flash} />}
+      {view.name === 'more' && <MoreScreen me={me} refresh={refresh} go={go} flash={flash} />}
       {view.name === 'board' && <BoardScreen me={me} refresh={refresh} go={go} flash={flash} />}
       {view.name === 'ramazon' && <Ramazon me={me} refresh={refresh} go={go} flash={flash} />}
       {view.name === 'quizCreate' && <QuizCreate me={me} refresh={refresh} go={go} flash={flash} />}
@@ -162,6 +164,7 @@ export default function Page() {
       {view.name === 'create' && <Create go={go} refresh={refresh} flash={flash} />}
       {view.name === 'settings' && <Settings me={me} go={go} refresh={refresh} flash={flash} />}
       {view.name === 'group' && <Group id={view.id} me={me} go={go} flash={flash} />}
+      {onb === false && <TabBar view={view} go={go} lang={me.me.lang} />}
       {toast && <div className="toast">{toast}</div>}
     </main>
   );
@@ -205,7 +208,7 @@ function Ramazon({ me, refresh, go, flash }: Common & { me: MeResponse }) {
 
   return (
     <>
-      <button className="back" onClick={() => go({ name: 'home' })}>
+      <button className="back" onClick={() => go({ name: 'more' })}>
         ‹ Orqaga
       </button>
       <div className="brand">Ramazon</div>
@@ -285,10 +288,6 @@ function Ramazon({ me, refresh, go, flash }: Common & { me: MeResponse }) {
         </button>
       </div>
 
-      <hr className="rule" />
-      <button className="link" onClick={() => go({ name: 'settings' })}>
-        Maxfiylik va sozlamalar
-      </button>
     </>
   );
 }
@@ -547,7 +546,7 @@ function Settings({ me, go, refresh, flash }: Common & { me: MeResponse }) {
 
   return (
     <>
-      <button className="back" onClick={() => go({ name: 'ramazon' })}>
+      <button className="back" onClick={() => go({ name: 'prefs' })}>
         ‹ Orqaga
       </button>
       <div className="brand">Sozlamalar</div>

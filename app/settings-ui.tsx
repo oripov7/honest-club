@@ -52,9 +52,6 @@ export function PrefsScreen({ me, go, refresh, flash }: P) {
 
   return (
     <>
-      <button className="back" onClick={() => go({ name: 'home' })}>
-        {t(lang, 'back')}
-      </button>
       <h1>{t(lang, 'settings')}</h1>
 
       <h3 className="field-title">{t(lang, 'language')}</h3>

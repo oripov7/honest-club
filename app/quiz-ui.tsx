@@ -62,9 +62,6 @@ export function HomeScreen({ me, go, refresh, flash }: P) {
           <Seal />
           <div className="brand">Hogwarts</div>
         </div>
-        <button className="gear" aria-label={t(lang, 'settings')} onClick={() => go({ name: 'prefs' })}>
-          <IconCompass /> {t(lang, 'settings')}
-        </button>
       </div>
 
       <HeroArt />
@@ -89,18 +86,20 @@ export function HomeScreen({ me, go, refresh, flash }: P) {
         )}
       </div>
 
-      <div className="card tap" style={{ marginTop: 16 }} onClick={() => go({ name: 'board' })}>
-        <div className="row between">
-          <span className="card-icon"><IconCastle /></span>
-          <div className="grow">
-            <h3>{t(lang, 'board')}</h3>
-            <div className="muted small">{t(lang, 'boardSub')}</div>
-          </div>
-          <span className="muted">›</span>
-        </div>
-      </div>
+    </>
+  );
+}
 
-      <hr className="rule" />
+export function MoreScreen({ me, go, flash }: P) {
+  const lang = me.me.lang;
+  return (
+    <>
+      <div className="brand-row">
+        <Seal />
+        <h1 style={{ margin: 0 }}>{t(lang, 'moreTitle')}</h1>
+      </div>
+      <Ornament />
+
       <div
         className={'card tap' + (me.me.ramazonOpen ? '' : ' locked')}
         onClick={() => (me.me.ramazonOpen ? go({ name: 'ramazon' }) : flash(t(lang, 'ramazonLocked')))}
@@ -122,6 +121,10 @@ export function HomeScreen({ me, go, refresh, flash }: P) {
           <span className="muted">{me.me.ramazonOpen ? '›' : '🔒'}</span>
         </div>
       </div>
+
+      <p className="muted small" style={{ textAlign: 'center', marginTop: 18 }}>
+        {t(lang, 'moreSoon')}
+      </p>
     </>
   );
 }

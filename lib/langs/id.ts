@@ -25,6 +25,7 @@ export const id = {
     botQuizInvite: 'Kamu diundang main kuis.\n\nTekan tombol di bawah untuk mulai.', botJoinInvite: 'Kamu diundang ke grup «{name}».\n\nTekan tombol di bawah untuk bergabung.', botJoinBtn: 'Gabung grup',
     errAuth: 'Masuk gagal diverifikasi. Buka aplikasi di dalam Telegram.', errAnswers: 'Jawab semua pertanyaan', errOwn: 'Kamu tidak bisa mengerjakan kuis sendiri', errPay: 'Perlu pembayaran untuk mencoba lagi', errBusy: 'Tunggu sebentar lalu coba lagi', errLimit: 'Batas jumlah kuis tercapai',
     tabFriends: "Peringkat teman", friendsCount: "{n} teman", friendsNote: "Diurutkan berdasarkan jumlah orang yang mengerjakan kuismu. Hanya nama depan yang ditampilkan.",
+    tabQuiz: "Kuis", tabBoard: "Peringkat", tabMore: "Lainnya", tabSettings: "Setelan", moreTitle: "Bagian lainnya", moreSoon: "Segera hadir: bagian baru",
     board: 'Peringkat', boardSub: 'Kastil wilayah dan negara', tabRegions: 'Kastil wilayah', tabCountries: 'Kastil negara', people: '{n} orang',
     yourRegion: 'Wilayahmu', pickRegion: 'Pilih wilayahmu', yourCountry: 'Negaramu', boardNote: 'Negara dideteksi secara perkiraan. Hanya negara dan wilayah yang disimpan, namamu tidak ditampilkan.', boardEmpty: 'Belum ada data', castleMine: 'Kastil teman-temanmu',
     settings: 'Pengaturan', language: 'Bahasa', theme: 'Tema', themeAuto: 'Otomatis', themeLight: 'Siang', themeDark: 'Malam', regionLabel: 'Wilayah', countryLabel: 'Negara', notSet: 'Belum dipilih', ramazonPrivacy: 'Privasi Ramadan',

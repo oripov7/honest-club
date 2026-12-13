@@ -16,6 +16,7 @@ export type View =
   | { name: 'quizMine'; fresh?: boolean }
   | { name: 'play'; code: string }
   | { name: 'board' }
+  | { name: 'more' }
   | { name: 'prefs' };
 
 export function tgApp(): any {
