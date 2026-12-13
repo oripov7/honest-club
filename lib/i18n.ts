@@ -67,11 +67,11 @@ const S: Record<string, Base> = {
   storyUnavailable: d('Story uchun Telegram yangilanishi kerak. Rasm yuklab olinadi.', 'Для историй нужно обновить Telegram. Картинка скачается.', 'Update Telegram to share stories. The image will download.'),
 
   // ulashiladigan xabarlar
-  certCaption: d('{percent}% · {g} → {o}\nDo\'stlaring seni qanchalik taniydi? HL School\'da bil.', '{percent}% · {g} → {o}\nНасколько хорошо тебя знают друзья? Узнай в Hogwarts.', '{percent}% · {g} → {o}\nHow well do your friends know you? Find out in HL School.'),
+  certCaption: d('{percent}% · {g} → {o}\nDo\'stlaring seni qanchalik taniydi? Oakland Academy\'da bil.', '{percent}% · {g} → {o}\nНасколько хорошо тебя знают друзья? Узнай в Oakland Academy.', '{percent}% · {g} → {o}\nHow well do your friends know you? Find out in Oakland Academy.'),
   tryToo: d('Men ham sinab ko\'ray', 'Хочу тоже', 'Try it too'),
-  storyText: d('{percent}% · HL School\n{link}', '{percent}% · HL School\n{link}', '{percent}% · HL School\n{link}'),
+  storyText: d('{percent}% · Oakland Academy\n{link}', '{percent}% · Oakland Academy\n{link}', '{percent}% · Oakland Academy\n{link}'),
   inviteText: d('{name} seni testga taklif qiladi: u haqida qanchalik bilasan?\n\n10 ta savol, natija sertifikatda.', '{name} приглашает тебя на тест: насколько хорошо ты знаешь этого человека?\n\n10 вопросов, результат на сертификате.', '{name} invites you to a quiz: how well do you know them?\n\n10 questions, the score goes on a certificate.'),
-  inviteTitle: d('Hogwarts: test', 'Hogwarts: тест', 'HL School: quiz'),
+  inviteTitle: d('Oakland Academy: test', 'Oakland Academy: тест', 'Oakland Academy: quiz'),
   musicLabel: d('Musiqa', 'Музыка', 'Music'),
   playBtn: d('O\'ynash', 'Играть', 'Play'),
   notifyOwner: d('Yangi natija: {name} — {percent}%', 'Новый результат: {name} — {percent}%', 'New result: {name} — {percent}%'),
@@ -90,12 +90,12 @@ const S: Record<string, Base> = {
   // bot xabarlari
   welcomeCongrats: d('Tabriklaymiz, hurmatli {name}!', 'Поздравляем, дорогой(ая) {name}!', 'Congratulations, Dear {name}!'),
   botWelcome: d(
-    'HL School\n\nDo\'stlaring seni qanchalik taniydi? 10 ta savolga javob ber va havolani yubor.\n\nBoshlash uchun pastdagi tugmani bosing.',
-    'HL School\n\nНасколько хорошо тебя знают друзья? Ответь на 10 вопросов и отправь ссылку.\n\nНажми кнопку ниже, чтобы начать.',
-    'HL School\n\nHow well do your friends know you? Answer 10 questions and send the link.\n\nTap the button below to start.',
+    'Oakland Academy\n\nDo\'stlaring seni qanchalik taniydi? 10 ta savolga javob ber va havolani yubor.\n\nBoshlash uchun pastdagi tugmani bosing.',
+    'Oakland Academy\n\nНасколько хорошо тебя знают друзья? Ответь на 10 вопросов и отправь ссылку.\n\nНажми кнопку ниже, чтобы начать.',
+    'Oakland Academy\n\nHow well do your friends know you? Answer 10 questions and send the link.\n\nTap the button below to start.',
   ),
-  botHelp: d('Hogwarts: test tuzing, havolani yuboring, do\'stlaringiz natijasini ko\'ring.', 'Hogwarts: создай тест, отправь ссылку и смотри результаты друзей.', 'Hogwarts: create a quiz, send the link and see your friends\' scores.'),
-  botOpen: d('Hogwarts', 'Hogwarts', 'Hogwarts'),
+  botHelp: d('Oakland Academy: test tuzing, havolani yuboring, do\'stlaringiz natijasini ko\'ring.', 'Oakland Academy: создай тест, отправь ссылку и смотри результаты друзей.', 'Oakland Academy: create a quiz, send the link and see your friends\' scores.'),
+  botOpen: d('Oakland Academy', 'Oakland Academy', 'Oakland Academy'),
   botQuizInvite: d('Sizni test o\'ynashga taklif qilishdi.\n\nBoshlash uchun pastdagi tugmani bosing.', 'Тебя пригласили пройти тест.\n\nНажми кнопку ниже, чтобы начать.', 'You\'ve been invited to take a quiz.\n\nTap the button below to start.'),
   botJoinInvite: d('Siz «{name}» guruhiga taklif qilindingiz.\n\nQo\'shilish uchun pastdagi tugmani bosing.', 'Тебя пригласили в группу «{name}».\n\nНажми кнопку ниже, чтобы вступить.', 'You\'ve been invited to the group "{name}".\n\nTap the button below to join.'),
   botJoinBtn: d('Guruhga qo\'shilish', 'Вступить в группу', 'Join the group'),
