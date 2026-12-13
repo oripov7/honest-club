@@ -118,7 +118,7 @@ export async function POST(req: Request) {
           }
         }
 
-        await sendWelcomeLetter(chatId, msg.from, lang, base);
+        await sendWelcomeLetter(chatId, msg.from, base);
         await tg('sendMessage', {
           chat_id: chatId,
           text: t(lang, 'botWelcome'),
@@ -143,7 +143,6 @@ export async function POST(req: Request) {
 async function sendWelcomeLetter(
   chatId: number,
   from: { id: number; first_name?: string; username?: string },
-  lang: Parameters<typeof t>[0],
   base: string,
 ) {
   try {
@@ -152,7 +151,7 @@ async function sendWelcomeLetter(
     await tg('sendPhoto', {
       chat_id: chatId,
       photo: `${base}/api/welcome/${from.id}.${welcomeSig(from.id)}.jpg`,
-      caption: t(lang, 'welcomeCongrats', { name }),
+      caption: `Congratulations, dear ${name}!`,
     });
   } catch (e) {
     console.error('welcome letter error', e);
