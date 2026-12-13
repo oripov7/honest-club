@@ -30,5 +30,5 @@ export const OWNER_IDS: number[] = (process.env.OWNER_TG_IDS ?? '')
   .filter((n) => Number.isFinite(n) && n > 0);
 
 /** Qabul xati rasmida ko'rinadigan nom */
-export const BRAND = 'Oakland Academy';
+export const BRAND = 'Oakland';
 

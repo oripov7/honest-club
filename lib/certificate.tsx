@@ -115,7 +115,7 @@ export async function renderCertificate(i: CertInput): Promise<Buffer> {
       >
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <div style={{ display: 'flex', fontFamily: FF, fontWeight: 500, fontSize: Math.round(30 * SC), letterSpacing: LS(20), color: GOLD_INK }}>
-            Oakland Academy
+            Oakland
           </div>
           <div
             style={{
@@ -171,7 +171,7 @@ export async function renderCertificate(i: CertInput): Promise<Buffer> {
         </div>
 
         <div style={{ display: 'flex', fontFamily: FF, fontWeight: 500, fontSize: Math.round(32 * SC), letterSpacing: LS(5), color: GOLD_INK }}>
-          {i.bot ? `@${i.bot}` : 'Oakland Academy'}
+          {i.bot ? `@${i.bot}` : 'Oakland'}
         </div>
       </div>
     </div>

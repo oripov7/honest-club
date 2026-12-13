@@ -117,7 +117,7 @@ export default function Page() {
     return (
       <main className="wrap">
         <div className="center">
-          <div className="brand">Oakland Academy</div>
+          <div className="brand">Oakland</div>
           <h1>Telegram ichida oching</h1>
           <p className="muted">Bu ilova faqat Telegram orqali ishlaydi. Botimizga o&apos;tib, &laquo;Ochish&raquo; tugmasini bosing.</p>
         </div>
@@ -129,7 +129,7 @@ export default function Page() {
     return (
       <main className="wrap">
         <div className="center">
-          <div className="brand">Oakland Academy</div>
+          <div className="brand">Oakland</div>
           <h1>Ochilmadi</h1>
           <p className="muted">{fatal}</p>
           <button className="btn ghost" onClick={() => window.location.reload()}>
@@ -144,7 +144,7 @@ export default function Page() {
     return (
       <main className="wrap">
         <div className="center">
-          <div className="brand">Oakland Academy</div>
+          <div className="brand">Oakland</div>
           <p className="muted">Yuklanmoqda…</p>
         </div>
       </main>

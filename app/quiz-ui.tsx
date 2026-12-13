@@ -61,7 +61,7 @@ export function HomeScreen({ me, go, refresh, flash }: P) {
       <div className="row between">
         <div className="brand-row">
           <Seal />
-          <div className="brand">Oakland Academy</div>
+          <div className="brand">Oakland</div>
         </div>
       </div>
 
@@ -472,7 +472,7 @@ export function Play({ me, go, flash, refresh, code }: P & { code: string }) {
     return (
       <>
         {back}
-        <div className="brand">Oakland Academy</div>
+        <div className="brand">Oakland</div>
         <h1>{t(lang, 'playTitle', { name: info.ownerName })}</h1>
         <p className="muted">{t(lang, 'playText', { name: info.ownerName })}</p>
         <button className="btn" style={{ marginTop: 18 }} onClick={() => setStage('questions')}>
