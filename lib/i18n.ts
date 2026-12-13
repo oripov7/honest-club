@@ -72,6 +72,7 @@ const S: Record<string, Base> = {
   storyText: d('{percent}% · HL School\n{link}', '{percent}% · HL School\n{link}', '{percent}% · HL School\n{link}'),
   inviteText: d('{name} seni testga taklif qiladi: u haqida qanchalik bilasan?\n\n10 ta savol, natija sertifikatda.', '{name} приглашает тебя на тест: насколько хорошо ты знаешь этого человека?\n\n10 вопросов, результат на сертификате.', '{name} invites you to a quiz: how well do you know them?\n\n10 questions, the score goes on a certificate.'),
   inviteTitle: d('Hogwarts: test', 'Hogwarts: тест', 'HL School: quiz'),
+  musicLabel: d('Musiqa', 'Музыка', 'Music'),
   playBtn: d('O\'ynash', 'Играть', 'Play'),
   notifyOwner: d('Yangi natija: {name} — {percent}%', 'Новый результат: {name} — {percent}%', 'New result: {name} — {percent}%'),
 

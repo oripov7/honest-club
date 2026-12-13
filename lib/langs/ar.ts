@@ -16,7 +16,7 @@ export const ar = {
     storyUnavailable: 'حدّث Telegram لمشاركة القصص. سيتم تنزيل الصورة.',
     certCaption: '{percent}% · {g} → {o}\nما مدى معرفة أصدقائك بك؟ اكتشف في Hogwarts.', tryToo: 'أريد أن أجرب أنا أيضاً',
     storyText: '{percent}% · Hogwarts\n{link}',
-    inviteText: 'يدعوك {name} إلى اختبار: ما مدى معرفتك به؟\n\n10 أسئلة، والنتيجة على شهادة.', inviteTitle: 'Hogwarts: اختبار', playBtn: 'العب', notifyOwner: 'نتيجة جديدة: {name} — {percent}%',
+    inviteText: 'يدعوك {name} إلى اختبار: ما مدى معرفتك به؟\n\n10 أسئلة، والنتيجة على شهادة.', inviteTitle: 'Hogwarts: اختبار', musicLabel: 'الموسيقى', playBtn: 'العب', notifyOwner: 'نتيجة جديدة: {name} — {percent}%',
     certTitle: 'شهادة الصداقة', certAwarded: 'تُمنح إلى', certKnows: 'مدى معرفته بـ', certFriend: 'صديق',
     invTitle: 'محاولة أخرى', invDesc: 'حل هذا الاختبار مرة أخرى', invLabel: 'محاولة',
     welcomeCongrats: "تهانينا، عزيزي {name}!",

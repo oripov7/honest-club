@@ -17,6 +17,7 @@ import {
 
 import { Onboarding, needsOnboarding } from './onboarding';
 import { TabBar } from './tabbar';
+import { MusicButton } from './xmas';
 import { api, applyTheme, getThemeMode, tgApp, type View } from './client';
 import { isRtl } from '@/lib/quiz';
 import { HomeScreen, MoreScreen, Play, QuizCreate, QuizMine } from './quiz-ui';
@@ -164,6 +165,7 @@ export default function Page() {
       {view.name === 'create' && <Create go={go} refresh={refresh} flash={flash} />}
       {view.name === 'settings' && <Settings me={me} go={go} refresh={refresh} flash={flash} />}
       {view.name === 'group' && <Group id={view.id} me={me} go={go} flash={flash} />}
+      {onb === false && <MusicButton />}
       {onb === false && <TabBar view={view} go={go} lang={me.me.lang} />}
       {toast && <div className="toast">{toast}</div>}
     </main>

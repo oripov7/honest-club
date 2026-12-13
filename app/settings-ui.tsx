@@ -6,6 +6,7 @@ import { LANGS, LANG_LABELS, type Lang } from '@/lib/quiz';
 import { t } from '@/lib/i18n';
 import { REGIONS, regionName } from '@/lib/regions';
 import { COUNTRY_CODES } from '@/lib/countries';
+import { isPlaying, kick, setMusic } from './music';
 import type { MeResponse } from '@/lib/shared';
 
 type P = {
@@ -22,6 +23,7 @@ function flag(code: string): string {
 export function PrefsScreen({ me, go, refresh, flash }: P) {
   const lang = me.me.lang;
   const [mode, setMode] = useState<ThemeMode>(getThemeMode());
+  const [music, setMus] = useState(isPlaying());
 
   const countries = useMemo(() => {
     let names: Intl.DisplayNames | null = null;
@@ -68,6 +70,23 @@ export function PrefsScreen({ me, go, refresh, flash }: P) {
         {(['auto', 'light', 'dark'] as ThemeMode[]).map((m) => (
           <button key={m} className={'lang' + (mode === m ? ' on' : '')} onClick={() => pickTheme(m)}>
             {t(lang, m === 'auto' ? 'themeAuto' : m === 'light' ? 'themeLight' : 'themeDark')}
+          </button>
+        ))}
+      </div>
+
+      <h3 className="field-title">{t(lang, 'musicLabel')}</h3>
+      <div className="langs">
+        {[true, false].map((v) => (
+          <button
+            key={String(v)}
+            className={'lang' + (music === v ? ' on' : '')}
+            onClick={() => {
+              setMusic(v);
+              if (v) kick();
+              setMus(v);
+            }}
+          >
+            {v ? '🔊' : '🔇'}
           </button>
         ))}
       </div>

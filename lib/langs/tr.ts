@@ -16,7 +16,7 @@ export const tr = {
     storyUnavailable: 'Hikâye için Telegram’ı güncelle. Görsel indirilecek.',
     certCaption: '{percent}% · {g} → {o}\nArkadaşların seni ne kadar tanıyor? Hogwarts’da öğren.', tryToo: 'Ben de deneyeyim',
     storyText: '{percent}% · HL School\n{link}',
-    inviteText: '{name} seni bir teste davet ediyor: onu ne kadar tanıyorsun?\n\n10 soru, sonuç sertifikada.', inviteTitle: 'Hogwarts: test', playBtn: 'Oyna', notifyOwner: 'Yeni sonuç: {name} — {percent}%',
+    inviteText: '{name} seni bir teste davet ediyor: onu ne kadar tanıyorsun?\n\n10 soru, sonuç sertifikada.', inviteTitle: 'Hogwarts: test', musicLabel: 'Müzik', playBtn: 'Oyna', notifyOwner: 'Yeni sonuç: {name} — {percent}%',
     certTitle: 'Dostluk Sertifikası', certAwarded: 'Sahibi', certKnows: 'Ne kadar tanıyor', certFriend: 'Arkadaş',
     invTitle: 'Tekrar deneme', invDesc: 'Bu testi bir kez daha çöz', invLabel: 'Deneme',
     welcomeCongrats: "Tebrikler, değerli {name}!",

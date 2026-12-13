@@ -16,7 +16,7 @@ export const kk = {
     storyUnavailable: 'Хикая үшін Telegram-ды жаңартыңыз. Сурет жүктеледі.',
     certCaption: '{percent}% · {g} → {o}\nДостарың сені қаншалықты біледі? HL School-та біл.', tryToo: 'Мен де көрейін',
     storyText: '{percent}% · Hogwarts\n{link}',
-    inviteText: '{name} сені тестке шақырады: оны қаншалықты білесің?\n\n10 сұрақ, нәтиже сертификатта.', inviteTitle: 'Hogwarts: тест', playBtn: 'Ойнау', notifyOwner: 'Жаңа нәтиже: {name} — {percent}%',
+    inviteText: '{name} сені тестке шақырады: оны қаншалықты білесің?\n\n10 сұрақ, нәтиже сертификатта.', inviteTitle: 'Hogwarts: тест', musicLabel: 'Музыка', playBtn: 'Ойнау', notifyOwner: 'Жаңа нәтиже: {name} — {percent}%',
     certTitle: 'Достық сертификаты', certAwarded: 'Берілді', certKnows: 'Қаншалықты біледі', certFriend: 'Дос',
     invTitle: 'Тағы бір әрекет', invDesc: 'Осы тестті тағы бір рет шешу', invLabel: 'Әрекет',
     welcomeCongrats: "Құттықтаймыз, құрметті {name}!",

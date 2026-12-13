@@ -1,6 +1,6 @@
 import { authed, displayName, fail, failT, json } from '@/lib/api';
 import { db } from '@/lib/db';
-import { percentOf, scoreOf, TOTAL, validPicks } from '@/lib/quiz';
+import { normLang, percentOf, QUESTIONS, scoreOf, TOTAL, validPicks } from '@/lib/quiz';
 import { t } from '@/lib/i18n';
 import { tg } from '@/lib/telegram';
 import type { AttemptResult } from '@/lib/shared';
@@ -83,9 +83,16 @@ export async function POST(req: Request) {
   if (done === 0) {
     try {
       const { data: owner } = await db().from('users').select('lang').eq('tg_id', quiz.owner_id).maybeSingle();
+      const ol = normLang(owner?.lang);
+      const mine = quiz.answers as number[];
+      const lines = QUESTIONS.map((qq, i) => {
+        const g = qq.options[guesses[i]]?.[ol] ?? '?';
+        if (guesses[i] === mine[i]) return `${i + 1}. ${qq.q[ol]}\n   ✅ ${g}`;
+        return `${i + 1}. ${qq.q[ol]}\n   ❌ ${g} ➜ ${qq.options[mine[i]]?.[ol] ?? '?'}`;
+      });
       await tg('sendMessage', {
         chat_id: quiz.owner_id,
-        text: t(owner?.lang ?? 'uz', 'notifyOwner', { name: displayName(user), percent }),
+        text: `${t(ol, 'notifyOwner', { name: displayName(user), percent })}\n\n${lines.join('\n')}`,
       });
     } catch {
       // e'tibor bermaymiz

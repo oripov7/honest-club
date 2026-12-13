@@ -16,7 +16,7 @@ export const id = {
     storyUnavailable: 'Perbarui Telegram untuk membagikan story. Gambar akan diunduh.',
     certCaption: '{percent}% · {g} → {o}\nSeberapa kenal teman-temanmu denganmu? Cari tahu di Hogwarts.', tryToo: 'Aku juga mau coba',
     storyText: '{percent}% · Hogwarts\n{link}',
-    inviteText: '{name} mengajakmu main kuis: seberapa kenal kamu dengannya?\n\n10 pertanyaan, hasilnya di sertifikat.', inviteTitle: 'Hogwarts: kuis', playBtn: 'Main', notifyOwner: 'Hasil baru: {name} — {percent}%',
+    inviteText: '{name} mengajakmu main kuis: seberapa kenal kamu dengannya?\n\n10 pertanyaan, hasilnya di sertifikat.', inviteTitle: 'Hogwarts: kuis', musicLabel: 'Musik', playBtn: 'Main', notifyOwner: 'Hasil baru: {name} — {percent}%',
     certTitle: 'Sertifikat Persahabatan', certAwarded: 'Diberikan kepada', certKnows: 'Seberapa kenal dengan', certFriend: 'Teman',
     invTitle: 'Percobaan lagi', invDesc: 'Kerjakan kuis ini sekali lagi', invLabel: 'Percobaan',
     welcomeCongrats: "Selamat, {name} yang terhormat!",

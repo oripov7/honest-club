@@ -4,8 +4,9 @@ import { useEffect, useState } from 'react';
 import { api, tgApp, type View } from './client';
 import { LANGS, QUESTIONS, TOTAL, tierOf, type Lang } from '@/lib/quiz';
 import { t } from '@/lib/i18n';
-import { HeroArt, IconCastle, IconCompass, IconLetter, IconMoon, Ornament, Seal } from './art';
+import { IconCastle, IconCompass, IconLetter, IconMoon, Ornament, Seal } from './art';
 import dynamic from 'next/dynamic';
+const Tree3D = dynamic(() => import('./xmas').then((m) => m.Tree3D), { ssr: false, loading: () => <div className="xmas-tree" /> });
 
 const Castle = dynamic(() => import('./castle3d'), {
   ssr: false,
@@ -64,7 +65,7 @@ export function HomeScreen({ me, go, refresh, flash }: P) {
         </div>
       </div>
 
-      <HeroArt />
+      <Tree3D />
       <h1 className="hero-title">{t(lang, 'heroTitle')}</h1>
       <Ornament />
       <p className="muted" style={{ textAlign: 'center' }}>{t(lang, 'heroText')}</p>

@@ -16,7 +16,7 @@ export const es = {
     storyUnavailable: 'Actualiza Telegram para compartir historias. La imagen se descargará.',
     certCaption: '{percent}% · {g} → {o}\n¿Cuánto te conocen tus amigos? Descúbrelo en Hogwarts.', tryToo: 'Quiero probar yo también',
     storyText: '{percent}% · HL School\n{link}',
-    inviteText: '{name} te invita a un test: ¿cuánto lo conoces?\n\n10 preguntas, el resultado va a un certificado.', inviteTitle: 'Hogwarts: test', playBtn: 'Jugar', notifyOwner: 'Nuevo resultado: {name} — {percent}%',
+    inviteText: '{name} te invita a un test: ¿cuánto lo conoces?\n\n10 preguntas, el resultado va a un certificado.', inviteTitle: 'Hogwarts: test', musicLabel: 'Música', playBtn: 'Jugar', notifyOwner: 'Nuevo resultado: {name} — {percent}%',
     certTitle: 'Certificado de Amistad', certAwarded: 'Otorgado a', certKnows: 'Cuánto conoce a', certFriend: 'Amigo',
     invTitle: 'Otro intento', invDesc: 'Hacer este test una vez más', invLabel: 'Intento',
     welcomeCongrats: "¡Felicidades, estimado/a {name}!",

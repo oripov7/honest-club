@@ -16,7 +16,7 @@ export const fa = {
     storyUnavailable: 'برای استوری Telegram را به‌روزرسانی کن. تصویر دانلود می‌شود.',
     certCaption: '{percent}% · {g} → {o}\nدوستانت تو را چقدر می‌شناسند؟ در Hogwarts بفهم.', tryToo: 'من هم امتحان کنم',
     storyText: '{percent}% · Hogwarts\n{link}',
-    inviteText: '{name} تو را به یک آزمون دعوت می‌کند: او را چقدر می‌شناسی؟\n\n۱۰ سؤال، نتیجه روی گواهی.', inviteTitle: 'Hogwarts: آزمون', playBtn: 'بازی', notifyOwner: 'نتیجه جدید: {name} — {percent}%',
+    inviteText: '{name} تو را به یک آزمون دعوت می‌کند: او را چقدر می‌شناسی؟\n\n۱۰ سؤال، نتیجه روی گواهی.', inviteTitle: 'Hogwarts: آزمون', musicLabel: 'موسیقی', playBtn: 'بازی', notifyOwner: 'نتیجه جدید: {name} — {percent}%',
     certTitle: 'گواهی دوستی', certAwarded: 'اهدا به', certKnows: 'چقدر می‌شناسد', certFriend: 'دوست',
     invTitle: 'یک تلاش دیگر', invDesc: 'این آزمون را یک بار دیگر حل کن', invLabel: 'تلاش',
     welcomeCongrats: "تبریک، {name} عزیز!",
